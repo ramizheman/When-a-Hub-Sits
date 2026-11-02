@@ -1,0 +1,2716 @@
+[
+ {
+  "set": "primary",
+  "player": "A. Davis",
+  "team": "LAL",
+  "season": "2022-23",
+  "selection_reason": "top-3 L_pred",
+  "pre_first": "2022-10-18",
+  "pre_last": "2022-12-16",
+  "n_pre": 24,
+  "spell_first": "2022-12-18",
+  "spell_last": "2023-01-24",
+  "n_spell": 20,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": true,
+  "pre_player_init": 453,
+  "pre_init_share": 0.19635890767230169,
+  "spell_team_init": 1899,
+  "L_pred_pre": 0.3710644730375915,
+  "L_pred_pool_pctile": 1.0,
+  "L_season_lookahead": 0.2577126448329505,
+  "role_season_lookahead": "PRIMARY ORGANIZER",
+  "m": 12,
+  "D_real": 0.2710878068021808,
+  "null_med": 0.072265559523843,
+  "null_p95": 0.1446692205650725,
+  "null_pctile": 1.0,
+  "excess": 0.1988222472783377,
+  "above_p95": true,
+  "excess_pool_pctile": 0.9054054054054054,
+  "D_full_unbalanced": 0.2873703712373863,
+  "L_pred_full_recomputed": 0.34794175654065007,
+  "dir_corr": 0.8806884143234142,
+  "placebo_mean": -0.09568522185608207,
+  "placebo_p95": 0.370836986059707,
+  "dir_corr_vs_placebo_pctile": 1.0,
+  "specificity_rank": 1,
+  "n_teammates_checked": 10,
+  "best_teammate_match": [
+   "P. Beverley",
+   0.6731955680329329
+  ],
+  "own_mix": {
+   "TRANSITION": 0.044,
+   "PNR": 0.256,
+   "DRIVE": 0.121,
+   "POST_UP": 0.256,
+   "SPOT_UP": 0.06,
+   "CUT": 0.159,
+   "PUTBACK": 0.011,
+   "PULL_UP": 0.093
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.088,
+   "PNR": 0.246,
+   "DRIVE": 0.124,
+   "POST_UP": 0.52,
+   "SPOT_UP": 0.057,
+   "CUT": 0.4,
+   "PUTBACK": 0.135,
+   "PULL_UP": 0.165
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.098,
+   "PNR": 0.204,
+   "DRIVE": 0.192,
+   "POST_UP": 0.097,
+   "SPOT_UP": 0.205,
+   "CUT": 0.078,
+   "PUTBACK": 0.016,
+   "PULL_UP": 0.11
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.085,
+   "PNR": 0.188,
+   "DRIVE": 0.232,
+   "POST_UP": 0.075,
+   "SPOT_UP": 0.215,
+   "CUT": 0.063,
+   "PUTBACK": 0.019,
+   "PULL_UP": 0.122
+  },
+  "top_types": [
+   "PNR",
+   "POST_UP"
+  ],
+  "turnover_pre_share": 0.01950585175552666,
+  "departed_major": [],
+  "newcomer_spell_share": 0.001579778830963665,
+  "pred_cells_top": [
+   [
+    "POST_UP~SPOT_UP",
+    -0.581,
+    0.591,
+    0.456
+   ],
+   [
+    "DRIVE~CUT",
+    -0.228,
+    -0.363,
+    -0.486
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.313,
+    0.324,
+    0.143
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.163,
+    -0.138,
+    0.06
+   ],
+   [
+    "PNR~CUT",
+    -0.074,
+    -0.132,
+    -0.097
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "DRIVE~CUT",
+    -0.228,
+    -0.363,
+    -0.486
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.581,
+    0.591,
+    0.456
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.589,
+    0.099,
+    0.195
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.313,
+    0.324,
+    0.143
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.114,
+    -0.118,
+    -0.102
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "D. Schr\u00f6der",
+    3.71,
+    13.05,
+    9.34,
+    1.6,
+    true
+   ],
+   [
+    "T. Bryant",
+    2.62,
+    9.7,
+    7.08,
+    2.9,
+    true
+   ],
+   [
+    "L. James",
+    17.54,
+    22.95,
+    5.41,
+    1.9,
+    true
+   ],
+   [
+    "W. Gabriel",
+    2.08,
+    4.55,
+    2.47,
+    1.12,
+    true
+   ],
+   [
+    "M. Christie",
+    0.83,
+    3.0,
+    2.17,
+    0.51,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "M. Ryan",
+    1.88,
+    0.0,
+    -1.88,
+    -0.33,
+    true
+   ],
+   [
+    "A. Reaves",
+    7.96,
+    3.9,
+    -4.06,
+    -0.88,
+    true
+   ],
+   [
+    "L. Walker IV",
+    11.88,
+    3.8,
+    -8.07,
+    -1.8,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "L. James",
+    0.87,
+    1.9
+   ],
+   [
+    "R. Westbrook",
+    0.679,
+    0.01
+   ],
+   [
+    "L. Walker IV",
+    0.623,
+    -1.8
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "T. Bryant",
+   2.9,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "J. Poeltl",
+  "team": "TOR",
+  "season": "2023-24",
+  "selection_reason": "top-3 L_pred",
+  "pre_first": "2023-10-25",
+  "pre_last": "2024-03-03",
+  "n_pre": 47,
+  "spell_first": "2024-03-05",
+  "spell_last": "2024-04-14",
+  "n_spell": 19,
+  "ends_season": true,
+  "unknown_in_spell": 2,
+  "in_july_core": true,
+  "pre_player_init": 348,
+  "pre_init_share": 0.07985314364387333,
+  "spell_team_init": 1758,
+  "L_pred_pre": 0.3016064218665982,
+  "L_pred_pool_pctile": 0.9932432432432432,
+  "L_season_lookahead": 0.217306701201067,
+  "role_season_lookahead": "SHAPER",
+  "m": 19,
+  "D_real": 0.4445080743573312,
+  "null_med": 0.0660748440389509,
+  "null_p95": 0.1100553402380233,
+  "null_pctile": 1.0,
+  "excess": 0.3784332303183803,
+  "above_p95": true,
+  "excess_pool_pctile": 0.9932432432432432,
+  "D_full_unbalanced": 0.4775344790420969,
+  "L_pred_full_recomputed": 0.2984013240696082,
+  "dir_corr": 0.4673580743128853,
+  "placebo_mean": 0.2135990746181478,
+  "placebo_p95": 0.7612606060723187,
+  "dir_corr_vs_placebo_pctile": 0.6333333333333333,
+  "specificity_rank": 1,
+  "n_teammates_checked": 15,
+  "best_teammate_match": [
+   "O. Anunoby",
+   0.3187488984949876
+  ],
+  "own_mix": {
+   "TRANSITION": 0.032,
+   "PNR": 0.299,
+   "DRIVE": 0.247,
+   "POST_UP": 0.144,
+   "SPOT_UP": 0.003,
+   "CUT": 0.21,
+   "PUTBACK": 0.011,
+   "PULL_UP": 0.055
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.028,
+   "PNR": 0.106,
+   "DRIVE": 0.111,
+   "POST_UP": 0.115,
+   "SPOT_UP": 0.001,
+   "CUT": 0.302,
+   "PUTBACK": 0.045,
+   "PULL_UP": 0.038
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.091,
+   "PNR": 0.225,
+   "DRIVE": 0.179,
+   "POST_UP": 0.099,
+   "SPOT_UP": 0.215,
+   "CUT": 0.056,
+   "PUTBACK": 0.02,
+   "PULL_UP": 0.115
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.115,
+   "PNR": 0.227,
+   "DRIVE": 0.204,
+   "POST_UP": 0.051,
+   "SPOT_UP": 0.2,
+   "CUT": 0.06,
+   "PUTBACK": 0.02,
+   "PULL_UP": 0.124
+  },
+  "top_types": [
+   "PNR",
+   "DRIVE"
+  ],
+  "turnover_pre_share": 0.5674621385956861,
+  "departed_major": [
+   "S. Barnes",
+   "P. Siakam",
+   "D. Schr\u00f6der",
+   "O. Anunoby",
+   "P. Achiuwa",
+   "M. Flynn"
+  ],
+  "newcomer_spell_share": 0.1018202502844141,
+  "pred_cells_top": [
+   [
+    "SPOT_UP~CUT",
+    -0.709,
+    0.656,
+    0.566
+   ],
+   [
+    "POST_UP~CUT",
+    -0.175,
+    -0.206,
+    0.003
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.237,
+    -0.198,
+    0.219
+   ],
+   [
+    "POST_UP~PULL_UP",
+    -0.204,
+    -0.186,
+    -0.16
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.173,
+    -0.114,
+    -0.04
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "SPOT_UP~CUT",
+    -0.709,
+    0.656,
+    0.566
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.395,
+    -0.096,
+    0.417
+   ],
+   [
+    "PNR~CUT",
+    -0.016,
+    -0.027,
+    -0.399
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.237,
+    -0.198,
+    0.219
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.129,
+    -0.039,
+    -0.199
+   ]
+  ],
+  "top5_overlap": 2,
+  "teammate_gainers": [
+   [
+    "K. Olynyk",
+    1.32,
+    9.79,
+    8.47,
+    4.51,
+    true
+   ],
+   [
+    "G. Dick",
+    3.64,
+    10.79,
+    7.15,
+    2.62,
+    true
+   ],
+   [
+    "I. Quickley",
+    4.85,
+    11.26,
+    6.41,
+    2.63,
+    true
+   ],
+   [
+    "J. Nwora",
+    0.77,
+    7.0,
+    6.23,
+    2.56,
+    true
+   ],
+   [
+    "J. Freeman-Liberty",
+    0.0,
+    6.0,
+    6.0,
+    2.63,
+    false
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "D. Schr\u00f6der",
+    9.55,
+    0.0,
+    -9.55,
+    -4.62,
+    true
+   ],
+   [
+    "P. Siakam",
+    12.74,
+    0.0,
+    -12.74,
+    -5.06,
+    true
+   ],
+   [
+    "S. Barnes",
+    15.51,
+    0.0,
+    -15.51,
+    -5.68,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "R. Barrett",
+    0.782,
+    3.29
+   ],
+   [
+    "S. Barnes",
+    0.773,
+    -5.68
+   ],
+   [
+    "I. Quickley",
+    0.717,
+    2.63
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "K. Olynyk",
+   4.51,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "J. Brunson",
+  "team": "NYK",
+  "season": "2024-25",
+  "selection_reason": "top-3 L_pred",
+  "pre_first": "2024-10-22",
+  "pre_last": "2025-03-06",
+  "n_pre": 61,
+  "spell_first": "2025-03-07",
+  "spell_last": "2025-04-05",
+  "n_spell": 15,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": true,
+  "pre_player_init": 1199,
+  "pre_init_share": 0.21979835013748855,
+  "spell_team_init": 1269,
+  "L_pred_pre": 0.2132388820957329,
+  "L_pred_pool_pctile": 0.9864864864864865,
+  "L_season_lookahead": 0.1427999474087397,
+  "role_season_lookahead": "PRIMARY ORGANIZER",
+  "m": 15,
+  "D_real": 0.3115473959887979,
+  "null_med": 0.111356822680232,
+  "null_p95": 0.2086870466055771,
+  "null_pctile": 1.0,
+  "excess": 0.2001905733085658,
+  "above_p95": true,
+  "excess_pool_pctile": 0.9121621621621622,
+  "D_full_unbalanced": 0.32692535517025667,
+  "L_pred_full_recomputed": 0.2212826323916426,
+  "dir_corr": 0.7496976534195721,
+  "placebo_mean": 0.11652006843017207,
+  "placebo_p95": 0.49158136998573954,
+  "dir_corr_vs_placebo_pctile": 1.0,
+  "specificity_rank": 1,
+  "n_teammates_checked": 8,
+  "best_teammate_match": [
+   "K. Towns",
+   0.5806218197222802
+  ],
+  "own_mix": {
+   "TRANSITION": 0.056,
+   "PNR": 0.193,
+   "DRIVE": 0.365,
+   "POST_UP": 0.084,
+   "SPOT_UP": 0.078,
+   "CUT": 0.019,
+   "PUTBACK": 0.018,
+   "PULL_UP": 0.188
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.122,
+   "PNR": 0.174,
+   "DRIVE": 0.447,
+   "POST_UP": 0.207,
+   "SPOT_UP": 0.083,
+   "CUT": 0.068,
+   "PUTBACK": 0.179,
+   "PULL_UP": 0.418
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.101,
+   "PNR": 0.243,
+   "DRIVE": 0.18,
+   "POST_UP": 0.089,
+   "SPOT_UP": 0.205,
+   "CUT": 0.062,
+   "PUTBACK": 0.021,
+   "PULL_UP": 0.099
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.121,
+   "PNR": 0.264,
+   "DRIVE": 0.188,
+   "POST_UP": 0.095,
+   "SPOT_UP": 0.213,
+   "CUT": 0.057,
+   "PUTBACK": 0.026,
+   "PULL_UP": 0.036
+  },
+  "top_types": [
+   "DRIVE",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.01998166819431714,
+  "departed_major": [],
+  "newcomer_spell_share": 0.014184397163120567,
+  "pred_cells_top": [
+   [
+    "SPOT_UP~PULL_UP",
+    -0.45,
+    0.432,
+    0.409
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.271,
+    -0.292,
+    -0.211
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.432,
+    0.199,
+    0.26
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.117,
+    -0.193,
+    -0.227
+   ],
+   [
+    "TRANSITION~CUT",
+    -0.137,
+    -0.161,
+    -0.003
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "SPOT_UP~PULL_UP",
+    -0.45,
+    0.432,
+    0.409
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.033,
+    0.022,
+    -0.359
+   ],
+   [
+    "PNR~DRIVE",
+    -0.346,
+    0.142,
+    0.272
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.432,
+    0.199,
+    0.26
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.117,
+    -0.193,
+    -0.227
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "O. Anunoby",
+    11.87,
+    18.07,
+    6.2,
+    4.15,
+    true
+   ],
+   [
+    "L. Shamet",
+    1.46,
+    6.6,
+    5.14,
+    1.61,
+    true
+   ],
+   [
+    "D. Wright",
+    0.07,
+    2.13,
+    2.07,
+    1.02,
+    true
+   ],
+   [
+    "K. Towns",
+    14.67,
+    16.67,
+    1.99,
+    1.96,
+    true
+   ],
+   [
+    "P. Achiuwa",
+    2.95,
+    4.4,
+    1.45,
+    0.99,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "A. Hukporti",
+    0.59,
+    0.0,
+    -0.59,
+    -0.33,
+    true
+   ],
+   [
+    "M. McBride",
+    6.25,
+    5.0,
+    -1.25,
+    0.25,
+    true
+   ],
+   [
+    "C. Payne",
+    5.31,
+    3.87,
+    -1.44,
+    -0.54,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "C. Payne",
+    0.927,
+    -0.54
+   ],
+   [
+    "K. Towns",
+    0.768,
+    1.96
+   ],
+   [
+    "P. Achiuwa",
+    0.701,
+    0.99
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "O. Anunoby",
+   4.15,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "K. Williams",
+  "team": "OKC",
+  "season": "2022-23",
+  "selection_reason": "nearest P90 L_pred",
+  "pre_first": "2022-10-19",
+  "pre_last": "2023-02-28",
+  "n_pre": 53,
+  "spell_first": "2023-03-01",
+  "spell_last": "2023-04-09",
+  "n_spell": 21,
+  "ends_season": true,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 296,
+  "pre_init_share": 0.057971014492753624,
+  "spell_team_init": 2001,
+  "L_pred_pre": 0.0609759403382038,
+  "L_pred_pool_pctile": 0.8986486486486487,
+  "L_season_lookahead": 0.013066971317636,
+  "role_season_lookahead": "SHAPER",
+  "m": 21,
+  "D_real": 0.1240730249122875,
+  "null_med": 0.0998551556687191,
+  "null_p95": 0.312932464703848,
+  "null_pctile": 0.65,
+  "excess": 0.0242178692435683,
+  "above_p95": false,
+  "excess_pool_pctile": 0.30405405405405406,
+  "D_full_unbalanced": 0.09018022875482168,
+  "L_pred_full_recomputed": 0.025929538806125585,
+  "dir_corr": 0.0056946369868298985,
+  "placebo_mean": -0.0890770827317162,
+  "placebo_p95": 0.6647930570969917,
+  "dir_corr_vs_placebo_pctile": 0.6333333333333333,
+  "specificity_rank": 13,
+  "n_teammates_checked": 15,
+  "best_teammate_match": [
+   "S. Gilgeous-Alexander",
+   0.6311407691277277
+  ],
+  "own_mix": {
+   "TRANSITION": 0.064,
+   "PNR": 0.162,
+   "DRIVE": 0.091,
+   "POST_UP": 0.064,
+   "SPOT_UP": 0.318,
+   "CUT": 0.132,
+   "PUTBACK": 0.014,
+   "PULL_UP": 0.155
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.052,
+   "PNR": 0.053,
+   "DRIVE": 0.02,
+   "POST_UP": 0.078,
+   "SPOT_UP": 0.08,
+   "CUT": 0.119,
+   "PUTBACK": 0.049,
+   "PULL_UP": 0.073
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.071,
+   "PNR": 0.177,
+   "DRIVE": 0.271,
+   "POST_UP": 0.048,
+   "SPOT_UP": 0.231,
+   "CUT": 0.064,
+   "PUTBACK": 0.016,
+   "PULL_UP": 0.123
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.084,
+   "PNR": 0.176,
+   "DRIVE": 0.269,
+   "POST_UP": 0.058,
+   "SPOT_UP": 0.231,
+   "CUT": 0.051,
+   "PUTBACK": 0.012,
+   "PULL_UP": 0.117
+  },
+  "top_types": [
+   "SPOT_UP",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.07579318448883667,
+  "departed_major": [
+   "M. Muscala"
+  ],
+  "newcomer_spell_share": 0.02948525737131434,
+  "pred_cells_top": [
+   [
+    "DRIVE~CUT",
+    -0.383,
+    0.175,
+    0.013
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.333,
+    -0.104,
+    0.148
+   ],
+   [
+    "TRANSITION~SPOT_UP",
+    -0.223,
+    0.062,
+    0.044
+   ],
+   [
+    "DRIVE~PULL_UP",
+    -0.228,
+    -0.057,
+    -0.072
+   ],
+   [
+    "DRIVE~POST_UP",
+    0.0,
+    -0.037,
+    0.003
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "POST_UP~SPOT_UP",
+    -0.726,
+    -0.005,
+    0.161
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.102,
+    -0.035,
+    -0.157
+   ],
+   [
+    "SPOT_UP~CUT",
+    0.0,
+    0.0,
+    -0.152
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.333,
+    -0.104,
+    0.148
+   ],
+   [
+    "CUT~PULL_UP",
+    -0.06,
+    -0.021,
+    -0.131
+   ]
+  ],
+  "top5_overlap": 1,
+  "teammate_gainers": [
+   [
+    "I. Joe",
+    5.11,
+    9.14,
+    4.03,
+    1.8,
+    true
+   ],
+   [
+    "O. Dieng",
+    1.3,
+    5.05,
+    3.75,
+    1.72,
+    true
+   ],
+   [
+    "D. \u0160ari\u0107",
+    0.57,
+    3.81,
+    3.24,
+    1.72,
+    true
+   ],
+   [
+    "J. Williams",
+    2.25,
+    5.14,
+    2.9,
+    1.8,
+    true
+   ],
+   [
+    "L. Waters III",
+    1.72,
+    3.9,
+    2.19,
+    1.75,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "M. Muscala",
+    3.47,
+    0.0,
+    -3.47,
+    -2.45,
+    true
+   ],
+   [
+    "T. Mann",
+    7.26,
+    3.76,
+    -3.5,
+    -1.44,
+    true
+   ],
+   [
+    "S. Gilgeous-Alexander",
+    20.91,
+    16.57,
+    -4.33,
+    -1.5,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "J. Robinson-Earl",
+    0.934,
+    -0.78
+   ],
+   [
+    "J. Williams",
+    0.929,
+    1.8
+   ],
+   [
+    "I. Joe",
+    0.906,
+    1.8
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "J. Williams",
+   1.8,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "A. Pokusevski",
+  "team": "OKC",
+  "season": "2022-23",
+  "selection_reason": "nearest P75 L_pred",
+  "pre_first": "2022-10-19",
+  "pre_last": "2022-12-27",
+  "n_pre": 31,
+  "spell_first": "2022-12-29",
+  "spell_last": "2023-03-26",
+  "n_spell": 41,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 230,
+  "pre_init_share": 0.07715531700771554,
+  "spell_team_init": 3924,
+  "L_pred_pre": 0.0278787010665384,
+  "L_pred_pool_pctile": 0.75,
+  "L_season_lookahead": 0.0072298205917579,
+  "role_season_lookahead": "ROLE OCCUPANT / SPECIALIST",
+  "m": 15,
+  "D_real": 0.136957853377503,
+  "null_med": 0.0956541549963532,
+  "null_p95": 0.3166589022111641,
+  "null_pctile": 0.625,
+  "excess": 0.0413036983811498,
+  "above_p95": false,
+  "excess_pool_pctile": 0.4594594594594595,
+  "D_full_unbalanced": 0.07369694617693912,
+  "L_pred_full_recomputed": 0.05691546098159239,
+  "dir_corr": 0.46190662670675536,
+  "placebo_mean": 0.06481036655757558,
+  "placebo_p95": 0.5861324828019454,
+  "dir_corr_vs_placebo_pctile": 0.9,
+  "specificity_rank": 3,
+  "n_teammates_checked": 12,
+  "best_teammate_match": [
+   "S. Gilgeous-Alexander",
+   0.7057395199792078
+  ],
+  "own_mix": {
+   "TRANSITION": 0.061,
+   "PNR": 0.183,
+   "DRIVE": 0.113,
+   "POST_UP": 0.039,
+   "SPOT_UP": 0.335,
+   "CUT": 0.17,
+   "PUTBACK": 0.017,
+   "PULL_UP": 0.083
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.065,
+   "PNR": 0.076,
+   "DRIVE": 0.032,
+   "POST_UP": 0.071,
+   "SPOT_UP": 0.121,
+   "CUT": 0.198,
+   "PUTBACK": 0.087,
+   "PULL_UP": 0.05
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.072,
+   "PNR": 0.186,
+   "DRIVE": 0.277,
+   "POST_UP": 0.043,
+   "SPOT_UP": 0.213,
+   "CUT": 0.066,
+   "PUTBACK": 0.015,
+   "PULL_UP": 0.127
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.077,
+   "PNR": 0.172,
+   "DRIVE": 0.265,
+   "POST_UP": 0.055,
+   "SPOT_UP": 0.239,
+   "CUT": 0.055,
+   "PUTBACK": 0.017,
+   "PULL_UP": 0.122
+  },
+  "top_types": [
+   "SPOT_UP",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.0,
+  "departed_major": [],
+  "newcomer_spell_share": 0.027777777777777776,
+  "pred_cells_top": [
+   [
+    "TRANSITION~DRIVE",
+    -0.103,
+    -0.186,
+    -0.099
+   ],
+   [
+    "DRIVE~CUT",
+    -0.27,
+    0.176,
+    0.07
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.245,
+    -0.138,
+    -0.013
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.779,
+    0.113,
+    0.192
+   ],
+   [
+    "DRIVE~PULL_UP",
+    -0.161,
+    -0.104,
+    -0.127
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "POST_UP~SPOT_UP",
+    -0.779,
+    0.113,
+    0.192
+   ],
+   [
+    "SPOT_UP~PULL_UP",
+    -0.348,
+    0.027,
+    -0.186
+   ],
+   [
+    "PNR~SPOT_UP",
+    -0.105,
+    -0.021,
+    -0.14
+   ],
+   [
+    "DRIVE~PULL_UP",
+    -0.161,
+    -0.104,
+    -0.127
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.103,
+    -0.186,
+    -0.099
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "J. Williams",
+    0.39,
+    4.63,
+    4.25,
+    2.67,
+    true
+   ],
+   [
+    "I. Joe",
+    3.68,
+    7.63,
+    3.96,
+    2.51,
+    true
+   ],
+   [
+    "J. Giddey",
+    11.84,
+    15.59,
+    3.75,
+    1.11,
+    true
+   ],
+   [
+    "J. Williams",
+    8.26,
+    11.24,
+    2.99,
+    0.91,
+    true
+   ],
+   [
+    "D. \u0160ari\u0107",
+    0.0,
+    2.24,
+    2.24,
+    1.24,
+    false
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "T. Mann",
+    7.52,
+    5.37,
+    -2.15,
+    -0.51,
+    true
+   ],
+   [
+    "S. Gilgeous-Alexander",
+    22.19,
+    19.37,
+    -2.83,
+    -1.02,
+    true
+   ],
+   [
+    "J. Robinson-Earl",
+    4.48,
+    1.0,
+    -3.48,
+    -1.87,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "K. Williams",
+    0.961,
+    0.38
+   ],
+   [
+    "A. Wiggins",
+    0.895,
+    -0.04
+   ],
+   [
+    "I. Joe",
+    0.868,
+    2.51
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "J. Williams",
+   2.67,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "I. Livers",
+  "team": "DET",
+  "season": "2023-24",
+  "selection_reason": "nearest P50 L_pred",
+  "pre_first": "2023-11-20",
+  "pre_last": "2024-01-12",
+  "n_pre": 20,
+  "spell_first": "2024-01-15",
+  "spell_last": "2024-04-12",
+  "n_spell": 32,
+  "ends_season": true,
+  "unknown_in_spell": 11,
+  "in_july_core": false,
+  "pre_player_init": 104,
+  "pre_init_share": 0.05591397849462366,
+  "spell_team_init": 2961,
+  "L_pred_pre": 0.0138609934983274,
+  "L_pred_pool_pctile": 0.5067567567567568,
+  "L_season_lookahead": 0.0059870843885279,
+  "role_season_lookahead": NaN,
+  "m": 10,
+  "D_real": 0.1306718230092597,
+  "null_med": 0.1487651035968953,
+  "null_p95": 0.2510709184032889,
+  "null_pctile": 0.425,
+  "excess": -0.0180932805876355,
+  "above_p95": false,
+  "excess_pool_pctile": 0.033783783783783786,
+  "D_full_unbalanced": 0.046685795135540054,
+  "L_pred_full_recomputed": 0.007458532597170331,
+  "dir_corr": 0.21765063258050754,
+  "placebo_mean": 0.02889365861948667,
+  "placebo_p95": 0.6635887231183589,
+  "dir_corr_vs_placebo_pctile": 0.7333333333333333,
+  "specificity_rank": 8,
+  "n_teammates_checked": 12,
+  "best_teammate_match": [
+   "M. Bagley III",
+   0.6939649777990353
+  ],
+  "own_mix": {
+   "TRANSITION": 0.125,
+   "PNR": 0.163,
+   "DRIVE": 0.077,
+   "POST_UP": 0.01,
+   "SPOT_UP": 0.452,
+   "CUT": 0.029,
+   "PUTBACK": 0.01,
+   "PULL_UP": 0.135
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.077,
+   "PNR": 0.04,
+   "DRIVE": 0.021,
+   "POST_UP": 0.009,
+   "SPOT_UP": 0.129,
+   "CUT": 0.03,
+   "PUTBACK": 0.042,
+   "PULL_UP": 0.05
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.09,
+   "PNR": 0.23,
+   "DRIVE": 0.207,
+   "POST_UP": 0.06,
+   "SPOT_UP": 0.196,
+   "CUT": 0.054,
+   "PUTBACK": 0.013,
+   "PULL_UP": 0.151
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.07,
+   "PNR": 0.221,
+   "DRIVE": 0.216,
+   "POST_UP": 0.062,
+   "SPOT_UP": 0.204,
+   "CUT": 0.053,
+   "PUTBACK": 0.015,
+   "PULL_UP": 0.158
+  },
+  "top_types": [
+   "SPOT_UP",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.03225806451612903,
+  "departed_major": [
+   "M. Bagley III"
+  ],
+  "newcomer_spell_share": 0.270854441067207,
+  "pred_cells_top": [
+   [
+    "POST_UP~SPOT_UP",
+    -0.445,
+    0.065,
+    0.038
+   ],
+   [
+    "DRIVE~CUT",
+    -0.335,
+    -0.057,
+    0.092
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.191,
+    -0.042,
+    0.023
+   ],
+   [
+    "PNR~PUTBACK",
+    -0.093,
+    0.039,
+    0.096
+   ],
+   [
+    "SPOT_UP~PUTBACK",
+    -0.216,
+    0.031,
+    0.218
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "SPOT_UP~PUTBACK",
+    -0.216,
+    0.031,
+    0.218
+   ],
+   [
+    "PNR~PUTBACK",
+    -0.093,
+    0.039,
+    0.096
+   ],
+   [
+    "DRIVE~CUT",
+    -0.335,
+    -0.057,
+    0.092
+   ],
+   [
+    "PNR~PULL_UP",
+    -0.014,
+    -0.004,
+    -0.063
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.637,
+    0.002,
+    -0.056
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "S. Fontecchio",
+    0.0,
+    5.16,
+    5.16,
+    2.91,
+    false
+   ],
+   [
+    "E. Fournier",
+    0.0,
+    4.84,
+    4.84,
+    2.31,
+    false
+   ],
+   [
+    "M. Flynn",
+    0.0,
+    3.75,
+    3.75,
+    1.06,
+    false
+   ],
+   [
+    "M. Sasser",
+    4.0,
+    7.56,
+    3.56,
+    1.33,
+    true
+   ],
+   [
+    "J. Ivey",
+    12.75,
+    15.5,
+    2.75,
+    1.26,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "C. Cunningham",
+    17.4,
+    12.0,
+    -5.4,
+    -1.84,
+    true
+   ],
+   [
+    "K. Hayes",
+    6.85,
+    1.06,
+    -5.79,
+    -2.48,
+    true
+   ],
+   [
+    "B. Bogdanovi\u0107",
+    11.35,
+    4.38,
+    -6.98,
+    -2.98,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "A. Burks",
+    0.925,
+    -2.02
+   ],
+   [
+    "B. Bogdanovi\u0107",
+    0.872,
+    -2.98
+   ],
+   [
+    "A. Thompson",
+    0.79,
+    -0.2
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "S. Fontecchio",
+   2.91,
+   false
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "R. Langford",
+  "team": "SAS",
+  "season": "2022-23",
+  "selection_reason": "nearest P25 L_pred",
+  "pre_first": "2022-10-19",
+  "pre_last": "2023-01-23",
+  "n_pre": 32,
+  "spell_first": "2023-01-25",
+  "spell_last": "2023-03-02",
+  "n_spell": 16,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 200,
+  "pre_init_share": 0.06568144499178982,
+  "spell_team_init": 1575,
+  "L_pred_pre": 0.0070697518283848,
+  "L_pred_pool_pctile": 0.25675675675675674,
+  "L_season_lookahead": 0.0012438392990089,
+  "role_season_lookahead": "ROLE OCCUPANT / SPECIALIST",
+  "m": 16,
+  "D_real": 0.230061416499136,
+  "null_med": 0.1398456556028463,
+  "null_p95": 0.213217048715594,
+  "null_pctile": 0.975,
+  "excess": 0.0902157608962897,
+  "above_p95": true,
+  "excess_pool_pctile": 0.6959459459459459,
+  "D_full_unbalanced": 0.18848586115337485,
+  "L_pred_full_recomputed": 0.008350186657922642,
+  "dir_corr": 0.37113110848552616,
+  "placebo_mean": 0.034494957350803344,
+  "placebo_p95": 0.723668686376384,
+  "dir_corr_vs_placebo_pctile": 0.8,
+  "specificity_rank": 3,
+  "n_teammates_checked": 12,
+  "best_teammate_match": [
+   "D. Vassell",
+   0.45679136462694625
+  ],
+  "own_mix": {
+   "TRANSITION": 0.06,
+   "PNR": 0.215,
+   "DRIVE": 0.39,
+   "POST_UP": 0.025,
+   "SPOT_UP": 0.165,
+   "CUT": 0.03,
+   "PUTBACK": 0.03,
+   "PULL_UP": 0.085
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.083,
+   "PNR": 0.055,
+   "DRIVE": 0.114,
+   "POST_UP": 0.025,
+   "SPOT_UP": 0.049,
+   "CUT": 0.049,
+   "PUTBACK": 0.085,
+   "PULL_UP": 0.046
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.048,
+   "PNR": 0.256,
+   "DRIVE": 0.224,
+   "POST_UP": 0.066,
+   "SPOT_UP": 0.223,
+   "CUT": 0.04,
+   "PUTBACK": 0.023,
+   "PULL_UP": 0.12
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.063,
+   "PNR": 0.242,
+   "DRIVE": 0.246,
+   "POST_UP": 0.077,
+   "SPOT_UP": 0.183,
+   "CUT": 0.048,
+   "PUTBACK": 0.022,
+   "PULL_UP": 0.119
+  },
+  "top_types": [
+   "DRIVE",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.011494252873563218,
+  "departed_major": [],
+  "newcomer_spell_share": 0.06031746031746032,
+  "pred_cells_top": [
+   [
+    "TRANSITION~DRIVE",
+    -0.223,
+    0.077,
+    0.055
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.32,
+    -0.054,
+    -0.222
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.444,
+    -0.05,
+    0.145
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.291,
+    0.039,
+    0.051
+   ],
+   [
+    "DRIVE~PULL_UP",
+    -0.556,
+    0.038,
+    0.32
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "DRIVE~CUT",
+    -0.059,
+    -0.009,
+    -0.395
+   ],
+   [
+    "DRIVE~PULL_UP",
+    -0.556,
+    0.038,
+    0.32
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.32,
+    -0.054,
+    -0.222
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.444,
+    -0.05,
+    0.145
+   ],
+   [
+    "PNR~CUT",
+    -0.017,
+    -0.002,
+    -0.105
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "M. Branham",
+    5.69,
+    12.31,
+    6.62,
+    3.53,
+    true
+   ],
+   [
+    "D. Graham",
+    0.0,
+    5.94,
+    5.94,
+    2.0,
+    false
+   ],
+   [
+    "K. Bates-Diop",
+    3.34,
+    9.19,
+    5.84,
+    3.25,
+    true
+   ],
+   [
+    "B. Wesley",
+    0.28,
+    5.81,
+    5.53,
+    2.78,
+    true
+   ],
+   [
+    "Z. Collins",
+    6.62,
+    9.94,
+    3.31,
+    1.47,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "J. Richardson",
+    6.75,
+    3.75,
+    -3.0,
+    -0.44,
+    true
+   ],
+   [
+    "D. Vassell",
+    8.03,
+    0.88,
+    -7.16,
+    -2.22,
+    true
+   ],
+   [
+    "T. Jones",
+    13.59,
+    3.69,
+    -9.91,
+    -6.75,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "T. Jones",
+    0.99,
+    -6.75
+   ],
+   [
+    "K. Bates-Diop",
+    0.949,
+    3.25
+   ],
+   [
+    "K. Johnson",
+    0.912,
+    1.78
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "M. Branham",
+   3.53,
+   true
+  ]
+ },
+ {
+  "set": "primary",
+  "player": "N. Clowney",
+  "team": "BKN",
+  "season": "2024-25",
+  "selection_reason": "nearest P10 L_pred",
+  "pre_first": "2024-10-23",
+  "pre_last": "2025-01-27",
+  "n_pre": 37,
+  "spell_first": "2025-01-29",
+  "spell_last": "2025-03-06",
+  "n_spell": 15,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 288,
+  "pre_init_share": 0.08952440161641281,
+  "spell_team_init": 1289,
+  "L_pred_pre": 0.0044392824246155,
+  "L_pred_pool_pctile": 0.10810810810810811,
+  "L_season_lookahead": 0.0024120592438039,
+  "role_season_lookahead": "TERMINAL SCORER",
+  "m": 15,
+  "D_real": 0.060797686267801,
+  "null_med": 0.0600872803202804,
+  "null_p95": 0.1468764560852274,
+  "null_pctile": 0.5,
+  "excess": 0.0007104059475206,
+  "above_p95": false,
+  "excess_pool_pctile": 0.0945945945945946,
+  "D_full_unbalanced": 0.02864673879763313,
+  "L_pred_full_recomputed": 0.011273766745156122,
+  "dir_corr": 0.540439284635994,
+  "placebo_mean": -0.07092513477750849,
+  "placebo_p95": 0.4824002381161273,
+  "dir_corr_vs_placebo_pctile": 0.9666666666666667,
+  "specificity_rank": 2,
+  "n_teammates_checked": 14,
+  "best_teammate_match": [
+   "D. Finney-Smith",
+   0.6093969318641513
+  ],
+  "own_mix": {
+   "TRANSITION": 0.135,
+   "PNR": 0.097,
+   "DRIVE": 0.09,
+   "POST_UP": 0.045,
+   "SPOT_UP": 0.521,
+   "CUT": 0.056,
+   "PUTBACK": 0.031,
+   "PULL_UP": 0.024
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.117,
+   "PNR": 0.042,
+   "DRIVE": 0.041,
+   "POST_UP": 0.059,
+   "SPOT_UP": 0.172,
+   "CUT": 0.081,
+   "PUTBACK": 0.141,
+   "PULL_UP": 0.032
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.103,
+   "PNR": 0.208,
+   "DRIVE": 0.198,
+   "POST_UP": 0.069,
+   "SPOT_UP": 0.271,
+   "CUT": 0.062,
+   "PUTBACK": 0.02,
+   "PULL_UP": 0.069
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.109,
+   "PNR": 0.213,
+   "DRIVE": 0.221,
+   "POST_UP": 0.064,
+   "SPOT_UP": 0.242,
+   "CUT": 0.061,
+   "PUTBACK": 0.029,
+   "PULL_UP": 0.062
+  },
+  "top_types": [
+   "SPOT_UP",
+   "TRANSITION"
+  ],
+  "turnover_pre_share": 0.12931302455704072,
+  "departed_major": [
+   "D. Schr\u00f6der",
+   "D. Finney-Smith"
+  ],
+  "newcomer_spell_share": 0.035686578743211794,
+  "pred_cells_top": [
+   [
+    "DRIVE~CUT",
+    -0.313,
+    -0.093,
+    -0.092
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.634,
+    0.061,
+    0.024
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.135,
+    -0.054,
+    0.07
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.144,
+    0.045,
+    0.06
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.172,
+    -0.045,
+    -0.071
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "SPOT_UP~PULL_UP",
+    -0.301,
+    0.038,
+    0.125
+   ],
+   [
+    "DRIVE~CUT",
+    -0.313,
+    -0.093,
+    -0.092
+   ],
+   [
+    "TRANSITION~SPOT_UP",
+    -0.131,
+    0.003,
+    0.08
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.172,
+    -0.045,
+    -0.071
+   ],
+   [
+    "TRANSITION~DRIVE",
+    -0.135,
+    -0.054,
+    0.07
+   ]
+  ],
+  "top5_overlap": 3,
+  "teammate_gainers": [
+   [
+    "T. Watford",
+    0.84,
+    7.87,
+    7.03,
+    1.33,
+    true
+   ],
+   [
+    "D. Russell",
+    2.76,
+    7.47,
+    4.71,
+    1.6,
+    true
+   ],
+   [
+    "K. Hayes",
+    0.0,
+    3.07,
+    3.07,
+    0.87,
+    false
+   ],
+   [
+    "K. Johnson",
+    8.84,
+    11.47,
+    2.63,
+    1.62,
+    true
+   ],
+   [
+    "Z. Williams",
+    5.22,
+    7.6,
+    2.38,
+    1.84,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "D. Finney-Smith",
+    3.49,
+    0.0,
+    -3.49,
+    -2.35,
+    true
+   ],
+   [
+    "C. Thomas",
+    8.54,
+    3.67,
+    -4.87,
+    -0.68,
+    true
+   ],
+   [
+    "D. Schr\u00f6der",
+    5.19,
+    0.0,
+    -5.19,
+    -1.57,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "Z. Williams",
+    0.928,
+    1.84
+   ],
+   [
+    "T. Martin",
+    0.923,
+    0.88
+   ],
+   [
+    "J. Wilson",
+    0.902,
+    -0.2
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "Z. Williams",
+   1.84,
+   true
+  ]
+ },
+ {
+  "set": "supplementary",
+  "player": "D. Booker",
+  "team": "PHX",
+  "season": "2022-23",
+  "selection_reason": "supplement: top-3 L_pred outside July core",
+  "pre_first": "2022-10-19",
+  "pre_last": "2022-12-25",
+  "n_pre": 28,
+  "spell_first": "2022-12-27",
+  "spell_last": "2023-02-04",
+  "n_spell": 21,
+  "ends_season": false,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 638,
+  "pre_init_share": 0.24184988627748294,
+  "spell_team_init": 1914,
+  "L_pred_pre": 0.1247386996319293,
+  "L_pred_pool_pctile": 0.972972972972973,
+  "L_season_lookahead": 0.0762407287527856,
+  "role_season_lookahead": "PRIMARY ORGANIZER",
+  "m": 14,
+  "D_real": 0.142078893047783,
+  "null_med": 0.0623731725250049,
+  "null_p95": 0.1169692122122206,
+  "null_pctile": 0.95,
+  "excess": 0.0797057205227781,
+  "above_p95": true,
+  "excess_pool_pctile": 0.6554054054054054,
+  "D_full_unbalanced": 0.14086004780327366,
+  "L_pred_full_recomputed": 0.12658725418778838,
+  "dir_corr": 0.8654904161115955,
+  "placebo_mean": 0.06357360202013577,
+  "placebo_p95": 0.41613834096744523,
+  "dir_corr_vs_placebo_pctile": 1.0,
+  "specificity_rank": 1,
+  "n_teammates_checked": 12,
+  "best_teammate_match": [
+   "L. Shamet",
+   0.7640888920407346
+  ],
+  "own_mix": {
+   "TRANSITION": 0.16,
+   "PNR": 0.292,
+   "DRIVE": 0.138,
+   "POST_UP": 0.085,
+   "SPOT_UP": 0.06,
+   "CUT": 0.014,
+   "PUTBACK": 0.011,
+   "PULL_UP": 0.241
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.495,
+   "PNR": 0.322,
+   "DRIVE": 0.232,
+   "POST_UP": 0.168,
+   "SPOT_UP": 0.071,
+   "CUT": 0.06,
+   "PUTBACK": 0.156,
+   "PULL_UP": 0.364
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.078,
+   "PNR": 0.219,
+   "DRIVE": 0.144,
+   "POST_UP": 0.122,
+   "SPOT_UP": 0.204,
+   "CUT": 0.056,
+   "PUTBACK": 0.017,
+   "PULL_UP": 0.16
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.045,
+   "PNR": 0.234,
+   "DRIVE": 0.148,
+   "POST_UP": 0.146,
+   "SPOT_UP": 0.211,
+   "CUT": 0.048,
+   "PUTBACK": 0.017,
+   "PULL_UP": 0.15
+  },
+  "top_types": [
+   "PNR",
+   "PULL_UP"
+  ],
+  "turnover_pre_share": 0.0,
+  "departed_major": [],
+  "newcomer_spell_share": 0.03970741901776385,
+  "pred_cells_top": [
+   [
+    "TRANSITION~SPOT_UP",
+    -0.441,
+    0.409,
+    0.423
+   ],
+   [
+    "CUT~PULL_UP",
+    -0.344,
+    0.193,
+    0.181
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.244,
+    -0.133,
+    0.048
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.693,
+    -0.131,
+    -0.135
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.1,
+    -0.062,
+    -0.162
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "TRANSITION~SPOT_UP",
+    -0.441,
+    0.409,
+    0.423
+   ],
+   [
+    "CUT~PULL_UP",
+    -0.344,
+    0.193,
+    0.181
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.1,
+    -0.062,
+    -0.162
+   ],
+   [
+    "SPOT_UP~CUT",
+    -0.693,
+    -0.131,
+    -0.135
+   ],
+   [
+    "POST_UP~CUT",
+    -0.018,
+    0.003,
+    -0.08
+   ]
+  ],
+  "top5_overlap": 4,
+  "teammate_gainers": [
+   [
+    "D. Washington Jr.",
+    2.57,
+    7.67,
+    5.1,
+    2.8,
+    true
+   ],
+   [
+    "D. \u0160ari\u0107",
+    1.57,
+    6.0,
+    4.43,
+    1.44,
+    true
+   ],
+   [
+    "M. Bridges",
+    12.68,
+    16.43,
+    3.75,
+    2.61,
+    true
+   ],
+   [
+    "S. Lee",
+    0.0,
+    3.62,
+    3.62,
+    1.43,
+    false
+   ],
+   [
+    "C. Paul",
+    4.96,
+    8.52,
+    3.56,
+    2.25,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "B. Biyombo",
+    2.68,
+    2.76,
+    0.08,
+    -0.02,
+    true
+   ],
+   [
+    "L. Shamet",
+    4.79,
+    2.62,
+    -2.17,
+    -0.88,
+    true
+   ],
+   [
+    "C. Payne",
+    9.68,
+    0.62,
+    -9.06,
+    -3.39,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "C. Paul",
+    0.821,
+    2.25
+   ],
+   [
+    "M. Bridges",
+    0.806,
+    2.61
+   ],
+   [
+    "L. Shamet",
+    0.771,
+    -0.88
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "D. Washington Jr.",
+   2.8,
+   true
+  ]
+ },
+ {
+  "set": "supplementary",
+  "player": "V. Wembanyama",
+  "team": "SAS",
+  "season": "2024-25",
+  "selection_reason": "supplement: top-3 L_pred outside July core",
+  "pre_first": "2024-10-24",
+  "pre_last": "2025-02-12",
+  "n_pre": 46,
+  "spell_first": "2025-02-20",
+  "spell_last": "2025-04-13",
+  "n_spell": 30,
+  "ends_season": true,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 854,
+  "pre_init_share": 0.20598166907863,
+  "spell_team_init": 2617,
+  "L_pred_pre": 0.1116129599192252,
+  "L_pred_pool_pctile": 0.9594594594594594,
+  "L_season_lookahead": 0.0299096124018956,
+  "role_season_lookahead": "TERMINAL SCORER",
+  "m": 23,
+  "D_real": 0.2290290793539497,
+  "null_med": 0.0760685298444989,
+  "null_p95": 0.1418029058077142,
+  "null_pctile": 0.975,
+  "excess": 0.1529605495094508,
+  "above_p95": true,
+  "excess_pool_pctile": 0.8783783783783784,
+  "D_full_unbalanced": 0.1926996239415153,
+  "L_pred_full_recomputed": 0.0970549940588099,
+  "dir_corr": 0.2937270153179758,
+  "placebo_mean": -0.039051252030031944,
+  "placebo_p95": 0.3826155321160399,
+  "dir_corr_vs_placebo_pctile": 0.8666666666666667,
+  "specificity_rank": 2,
+  "n_teammates_checked": 14,
+  "best_teammate_match": [
+   "Z. Collins",
+   0.35184652264975
+  ],
+  "own_mix": {
+   "TRANSITION": 0.04,
+   "PNR": 0.245,
+   "DRIVE": 0.078,
+   "POST_UP": 0.152,
+   "SPOT_UP": 0.26,
+   "CUT": 0.096,
+   "PUTBACK": 0.011,
+   "PULL_UP": 0.118
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.081,
+   "PNR": 0.214,
+   "DRIVE": 0.101,
+   "POST_UP": 0.485,
+   "SPOT_UP": 0.216,
+   "CUT": 0.246,
+   "PUTBACK": 0.13,
+   "PULL_UP": 0.263
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.102,
+   "PNR": 0.236,
+   "DRIVE": 0.16,
+   "POST_UP": 0.065,
+   "SPOT_UP": 0.248,
+   "CUT": 0.081,
+   "PUTBACK": 0.017,
+   "PULL_UP": 0.093
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.109,
+   "PNR": 0.229,
+   "DRIVE": 0.221,
+   "POST_UP": 0.065,
+   "SPOT_UP": 0.251,
+   "CUT": 0.057,
+   "PUTBACK": 0.016,
+   "PULL_UP": 0.053
+  },
+  "top_types": [
+   "SPOT_UP",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.04462132175590931,
+  "departed_major": [],
+  "newcomer_spell_share": 0.049293083683607186,
+  "pred_cells_top": [
+   [
+    "DRIVE~POST_UP",
+    -0.371,
+    0.362,
+    0.131
+   ],
+   [
+    "TRANSITION~POST_UP",
+    -0.203,
+    0.161,
+    0.121
+   ],
+   [
+    "DRIVE~CUT",
+    -0.321,
+    -0.125,
+    -0.013
+   ],
+   [
+    "PNR~DRIVE",
+    -0.196,
+    0.068,
+    0.128
+   ],
+   [
+    "DRIVE~SPOT_UP",
+    -0.238,
+    0.054,
+    0.076
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "POST_UP~SPOT_UP",
+    0.003,
+    -0.0,
+    -0.424
+   ],
+   [
+    "SPOT_UP~PULL_UP",
+    -0.293,
+    -0.03,
+    0.296
+   ],
+   [
+    "PNR~POST_UP",
+    0.004,
+    -0.0,
+    -0.175
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.371,
+    0.362,
+    0.131
+   ],
+   [
+    "PNR~DRIVE",
+    -0.196,
+    0.068,
+    0.128
+   ]
+  ],
+  "top5_overlap": 2,
+  "teammate_gainers": [
+   [
+    "D. Fox",
+    1.93,
+    6.87,
+    4.93,
+    2.1,
+    true
+   ],
+   [
+    "S. Mamukelashvili",
+    1.63,
+    5.93,
+    4.3,
+    2.81,
+    true
+   ],
+   [
+    "S. Castle",
+    11.3,
+    14.93,
+    3.63,
+    0.69,
+    true
+   ],
+   [
+    "B. Biyombo",
+    0.0,
+    3.47,
+    3.47,
+    0.7,
+    false
+   ],
+   [
+    "B. Wesley",
+    1.87,
+    3.57,
+    1.7,
+    1.05,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "T. Jones",
+    1.57,
+    0.0,
+    -1.57,
+    -0.35,
+    true
+   ],
+   [
+    "Z. Collins",
+    2.07,
+    0.0,
+    -2.07,
+    -1.11,
+    true
+   ],
+   [
+    "C. Paul",
+    7.0,
+    4.7,
+    -2.3,
+    -0.81,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "D. Vassell",
+    0.905,
+    1.48
+   ],
+   [
+    "H. Barnes",
+    0.87,
+    1.07
+   ],
+   [
+    "C. Paul",
+    0.853,
+    -0.81
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "S. Mamukelashvili",
+   2.81,
+   true
+  ]
+ },
+ {
+  "set": "supplementary",
+  "player": "T. Maxey",
+  "team": "PHI",
+  "season": "2024-25",
+  "selection_reason": "supplement: top-3 L_pred outside July core",
+  "pre_first": "2024-10-23",
+  "pre_last": "2025-03-03",
+  "n_pre": 52,
+  "spell_first": "2025-03-04",
+  "spell_last": "2025-04-13",
+  "n_spell": 22,
+  "ends_season": true,
+  "unknown_in_spell": 0,
+  "in_july_core": false,
+  "pre_player_init": 1162,
+  "pre_init_share": 0.248025613660619,
+  "spell_team_init": 1898,
+  "L_pred_pre": 0.1081210411820943,
+  "L_pred_pool_pctile": 0.9527027027027027,
+  "L_season_lookahead": 0.033099308704247,
+  "role_season_lookahead": "TERMINAL SCORER",
+  "m": 22,
+  "D_real": 0.1433905887716201,
+  "null_med": 0.0660502760418635,
+  "null_p95": 0.1144289213191118,
+  "null_pctile": 0.975,
+  "excess": 0.0773403127297565,
+  "above_p95": true,
+  "excess_pool_pctile": 0.6418918918918919,
+  "D_full_unbalanced": 0.13356071004812886,
+  "L_pred_full_recomputed": 0.08658449536154189,
+  "dir_corr": 0.6612413758851315,
+  "placebo_mean": 0.020066773648209454,
+  "placebo_p95": 0.5447448233681962,
+  "dir_corr_vs_placebo_pctile": 1.0,
+  "specificity_rank": 3,
+  "n_teammates_checked": 16,
+  "best_teammate_match": [
+   "J. Edwards",
+   0.7240872269112827
+  ],
+  "own_mix": {
+   "TRANSITION": 0.092,
+   "PNR": 0.207,
+   "DRIVE": 0.347,
+   "POST_UP": 0.063,
+   "SPOT_UP": 0.097,
+   "CUT": 0.005,
+   "PUTBACK": 0.019,
+   "PULL_UP": 0.17
+  },
+  "own_share_of_team_type": {
+   "TRANSITION": 0.257,
+   "PNR": 0.209,
+   "DRIVE": 0.409,
+   "POST_UP": 0.183,
+   "SPOT_UP": 0.114,
+   "CUT": 0.033,
+   "PUTBACK": 0.259,
+   "PULL_UP": 0.416
+  },
+  "team_mix_pre": {
+   "TRANSITION": 0.089,
+   "PNR": 0.247,
+   "DRIVE": 0.21,
+   "POST_UP": 0.085,
+   "SPOT_UP": 0.211,
+   "CUT": 0.039,
+   "PUTBACK": 0.018,
+   "PULL_UP": 0.101
+  },
+  "team_mix_spell": {
+   "TRANSITION": 0.105,
+   "PNR": 0.259,
+   "DRIVE": 0.214,
+   "POST_UP": 0.056,
+   "SPOT_UP": 0.228,
+   "CUT": 0.052,
+   "PUTBACK": 0.024,
+   "PULL_UP": 0.061
+  },
+  "top_types": [
+   "DRIVE",
+   "PNR"
+  ],
+  "turnover_pre_share": 0.23991462113127002,
+  "departed_major": [
+   "J. Embiid",
+   "C. Martin",
+   "E. Gordon",
+   "J. McCain"
+  ],
+  "newcomer_spell_share": 0.15121180189673342,
+  "pred_cells_top": [
+   [
+    "SPOT_UP~CUT",
+    -0.382,
+    -0.215,
+    -0.294
+   ],
+   [
+    "SPOT_UP~PULL_UP",
+    -0.268,
+    0.206,
+    0.085
+   ],
+   [
+    "CUT~PULL_UP",
+    -0.379,
+    0.19,
+    0.232
+   ],
+   [
+    "POST_UP~SPOT_UP",
+    -0.242,
+    -0.141,
+    0.039
+   ],
+   [
+    "DRIVE~CUT",
+    -0.557,
+    0.098,
+    0.065
+   ]
+  ],
+  "real_cells_top": [
+   [
+    "SPOT_UP~CUT",
+    -0.382,
+    -0.215,
+    -0.294
+   ],
+   [
+    "DRIVE~POST_UP",
+    -0.355,
+    0.083,
+    0.251
+   ],
+   [
+    "CUT~PULL_UP",
+    -0.379,
+    0.19,
+    0.232
+   ],
+   [
+    "PNR~CUT",
+    0.002,
+    0.001,
+    -0.133
+   ],
+   [
+    "TRANSITION~CUT",
+    -0.155,
+    0.029,
+    -0.098
+   ]
+  ],
+  "top5_overlap": 2,
+  "teammate_gainers": [
+   [
+    "Q. Grimes",
+    2.06,
+    15.09,
+    13.03,
+    5.89,
+    true
+   ],
+   [
+    "J. Butler",
+    0.52,
+    10.41,
+    9.89,
+    6.21,
+    true
+   ],
+   [
+    "L. Walker IV",
+    0.54,
+    7.41,
+    6.87,
+    3.82,
+    true
+   ],
+   [
+    "R. Council IV",
+    4.65,
+    10.5,
+    5.85,
+    2.66,
+    true
+   ],
+   [
+    "J. Edwards",
+    2.94,
+    7.91,
+    4.97,
+    2.45,
+    true
+   ]
+  ],
+  "teammate_losers": [
+   [
+    "J. Embiid",
+    6.31,
+    0.0,
+    -6.31,
+    -2.21,
+    true
+   ],
+   [
+    "K. Oubre Jr.",
+    11.71,
+    2.82,
+    -8.89,
+    -4.04,
+    true
+   ],
+   [
+    "P. George",
+    9.4,
+    0.41,
+    -8.99,
+    -3.54,
+    true
+   ]
+  ],
+  "pre_absorber_candidates": [
+   [
+    "R. Council IV",
+    0.898,
+    2.66
+   ],
+   [
+    "K. Oubre Jr.",
+    0.887,
+    -4.04
+   ],
+   [
+    "P. George",
+    0.839,
+    -3.54
+   ]
+  ],
+  "realized_top_type_absorber": [
+   "J. Butler",
+   6.21,
+   true
+  ]
+ }
+]
