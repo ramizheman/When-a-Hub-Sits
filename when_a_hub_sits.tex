@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath, booktabs, graphicx, array}
+\usepackage{amsmath, booktabs, graphicx, array, float}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\Lpred}{L_{\mathrm{pred}}}
@@ -19,65 +19,93 @@ Structural Influence and NBA Offenses During Real Absences}
 \maketitle
 
 \begin{abstract}
-Structural influence measures how much an NBA offense's play-type wiring depends on a single player by deleting his initiations and recording how far the offense's association fingerprint moves. This paper asks whether that hypothetical deletion anticipates what happens when the player is actually unavailable. Computed only from games played before an absence begins, structural influence ranks the displacement of the fingerprint across 148 subsequent absence spells at a size-partial rank correlation of $+0.353$ (franchise cluster-bootstrap 95 percent interval $[+0.209,\ +0.465]$); the full-season measure gives $+0.309$ across 986 player-seasons. The ranking comes from the deletion itself. Realized displacement divides into sampling noise (about half), the added effect of deleting the player's initiations from his own pre-absence games with every teammate held fixed (about a sixth), and change beyond that floor (about a third). Structural influence tracks the deletion. The change beyond the floor, about two-thirds of the displacement above noise, is not detectably related to it ($+0.08$, interval $[-0.10,\ +0.25]$).
+Structural influence measures how much an NBA offense's play-type wiring depends on one player. Computed from games before an absence, does it predict how far the offense reorganizes when that player is out?
 
-The measure is informative mainly above the 0.10 high-load threshold. The eight spells above it had a mean excess displacement of $+0.212$, against $+0.067$ for the 140 below it; about four-fifths of their displacement above noise is the deletion, and six of the eight belong to players in the top usage tercile. Above the threshold the leave-one-out fingerprint was closer to the post-absence fingerprint than the unchanged pre-absence fingerprint in seven of eight spells; across all spells it was closer in only 49 percent. No pre-absence rule tested identifies who absorbs the missing initiations. The measure's incremental value over initiation share, usage, minutes, points, and on/off ratings is not established: it raised out-of-sample $R^2$ from 0.12 to 0.16, with an interval for the gain that includes zero. What a change in wiring costs in points per possession, if anything, is not established here.
+It ranks the reorganization, and what it tracks is the deletion of his initiations. A floor that removes his row and holds every teammate fixed is the same leave-one-out the measure is defined by, so that alignment is close to the definition. Beyond the floor, no association is detected. The rest of the change is an unexplained remainder: seasonal drift, other absences, coaching, and any teammate response. It is not a teammate effect the measure failed to see.
+
+Teammates recover about a fifth of the deleted structure on average, relative to a no-absence comparison. That estimate is drawn mainly from low-load spells. Where the load is higher the point estimate is similar and the interval is wide, not evidence of a smaller effect. No single absence can be measured reliably. The pre-absence rules that were tested do not name who takes the initiations, and the reorganization does not appear in points per possession.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Some players hold an offense together in a way that the box score does not record. When such a player is removed from the initiation graph and every other player's actions are held fixed, the pattern of which play types travel together shifts noticeably; when a specialist is removed, it barely moves. Zheman (2026) formalized this idea as structural influence, measured it for 924 rotation player-seasons, and used it to classify players into organizers, shapers, terminal scorers, and role occupants. That paper ended with an open question. Structural influence is computed from a hypothetical, a leave-one-out on games the player actually played, so it was not yet clear whether it describes what happens to an offense when the player is genuinely unavailable.
+Some players hold an offense together in a way that the box score does not capture. They do not just score or create shots; they set up the relationships between different play types, deciding which actions go together and which stay separate. Take one of those players away, and the pattern of how the offense runs may shift, even if the remaining players all try just as hard.
 
-The two objects are different in an important way. The leave-one-out deletes the player's initiations and leaves every teammate's initiations untouched, so it cannot see substitution, role changes, or a coach redesigning the offense around the remaining roster. A real absence includes all of those responses. It also includes the deletion itself, because a player who is out initiates nothing, so part of any realized displacement is guaranteed to resemble the hypothetical. Two questions follow. The first is whether the hypothetical displacement and the realized displacement line up across players. The second, and harder, is whether structural influence also anticipates the part of the reorganization that the deletion does not contain, which is the part produced by the rest of the roster.
+Recent research has examined what happens when important players are absent. Chen and Garg (2018) study NBA star injuries and find that teams actually perform better after the star comes back than they did before the absence, which they explain as an opportunity for the team to develop new habits. Wegelin, Orlowski, and Dietl (2022) look at unexpected in-game injuries and find that teams keep shooting efficiency and the division of who takes shots fairly stable even as overall scoring falls, with skilled teammates stepping in. Kocsoy (2024) looks at leadership and finds that the productivity effect of losing a player is strongest when that player is both a formal captain and an All-Star. These studies are about production, and Wegelin and colleagues also measure how shooting work is shared. That last piece is close to this paper, and it is in tension with a result below: the largest gains in the absent player's play types often go to reserves, not to the most skilled or most similar teammate. None of the three measures the pattern of which play types are initiated by the same players. That pattern is the object here.
 
-This paper does three things. First, it tests the claim on every eligible player-season from 2022--23 through 2024--25. Second, it addresses the most natural objection to any season-level version of the test, namely that structural influence computed over a full season borrows information from the very period it is supposed to predict. It does so by rebuilding the forecast so that it uses only games played before each absence begins and evaluating it against what happened afterward. Third, it examines eleven individual absences, selected by a rule fixed before any outcome was computed, to show how the forecast behaves at the level a team would actually use it: one player, one absence, one prediction.
+Zheman (2026) built a tool for exactly that measurement. The idea is to represent an offense as a matrix: which players initiate which play types. Then remove one player's row and see how far the offense's pattern of role-sharing shifts. A player with a large structural influence score is one whose removal moves the pattern substantially. The prior paper tested this idea on games the player actually played, using a hypothetical deletion. It ended with an open question: does the same measure predict what happens when the player genuinely misses games?
 
-The answer to the first question is yes. For the second, no relationship is detected. Structural influence ranks realized displacement on the full pool and when the forecast is strictly pre-absence, and the ranking survives controls for usage, simultaneous roster loss, within-season drift, season-ending absences, and window length. The ranking, however, comes from the deletion. A floor that removes the player's initiations from his own pre-absence games, with every teammate unchanged, separates the two parts. About half of realized displacement is sampling noise, about a sixth is the added effect of the deletion, and about a third lies beyond the floor. Structural influence tracks the deletion, while the change beyond the floor, about two-thirds of the displacement above noise, is not detectably related to it. The measure is therefore an advance estimate of how much of an offense's current wiring leaves with a player, and for high-load players of which play-type relationships go with him. It is not a model of the adaptation. It does not anticipate reorganizations driven by the replacements, it does not identify who takes over, its incremental value over simple statistics is not established, and whether the change costs anything in points per possession is not established.
+The two situations are different in an important way. When you delete a player from games he played, you are asking a hypothetical question with everyone's behavior otherwise unchanged. When a player actually misses games, his teammates can and do respond. They may pick up new responsibilities, coaches may redesign the offense, and entirely different players may get more playing time. A real absence also has one thing in common with the hypothetical: the missing player initiates nothing, so his initiations disappear either way. The question is whether structural influence predicts the part that goes beyond that mechanical disappearance.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:measure} defines the measure and the test. Section~\ref{sec:pool} reports the full-pool results. Section~\ref{sec:forecast} develops the pre-absence forecast, its pool-level evaluation, and the checks on what drives it, and Section~\ref{sec:cases} presents the case studies. Section~\ref{sec:bench} explains why within-game benching should not be read as the same phenomenon, Section~\ref{sec:ppp} reports the efficiency check, Section~\ref{sec:use} describes how a team could use the measure, and Section~\ref{sec:limits} sets out the limitations.
+An early test on 23 absences suggested that absences do produce structural displacement, but the relationship between the measure and the size of that displacement was too weak to detect in that small sample. The full-pool analysis was run afterward. Section~\ref{sec:sequence} sets out what was decided before each stage of analysis and what was added after results were seen.
+
+The main finding is that structural influence ranks the reorganization across absences, and that the ranking is the deletion of the player's initiations. Because the measure and the floor are both leave-one-out deletions, that alignment is close to definitional. What is not detected is any further association, once the floor is accounted for. The change past the floor is an unexplained remainder, not a measured teammate response. Teammates do partially rebuild the absent player's structural patterns on average, but that average is concentrated where the deletion is small, it is not reliable for any single absence, and the pre-absence rules that were tested do not identify who takes on the missing role. The structural disruption does not translate into a detectable change in points per possession.
+
+Section~\ref{sec:lit} reviews the related literature and sharpens the research gap. Section~\ref{sec:measure} defines the measure and the test. Sections~\ref{sec:pool} and~\ref{sec:forecast} report the results, including the floor decomposition. Section~\ref{sec:restore} examines what teammates do in response. Section~\ref{sec:absorb} reports the absorber analysis. Section~\ref{sec:cases} presents five individual absences. Sections~\ref{sec:related} and~\ref{sec:use} draw connections to related findings and describe practical uses and limits. Section~\ref{sec:limits} collects the remaining limitations.
+
+\section{Related literature and the research gap}
+\label{sec:lit}
+
+\subsection{Player absence as an organizational shock}
+
+Research on losing a high-performing contributor has asked how an organization recovers. Chen and Garg (2018) treat NBA star injuries as an external shock and find that teams perform better after the star returns than they did before the injury. Their explanation is organizational learning: the disruption forces the team to develop new routines, and those routines outlast the player's return.
+
+That is a useful finding, but the outcome is team performance after the player is back. It does not tell us how the offense's internal structure changed while he was gone. This paper asks that earlier question: does a player's structural position before an absence predict how much the offense reorganizes during it?
+
+\subsection{Immediate teammate adaptation and task redistribution}
+
+Wegelin, Orlowski, and Dietl (2022) use unexpected in-game injuries as a natural experiment to study how teammates respond when an important player is suddenly removed. They find that shooting efficiency and the distribution of who takes which shots remain fairly stable, while individual volume falls and overall scoring declines. Skilled teammates tend to absorb more responsibility.
+
+This is the closest prior work to the question here, and it already measures a shift in shared responsibilities. The difference is the task, the window, and who steps in. Wegelin and colleagues track individual shooting in the minutes following an in-game departure, and they find that skilled teammates take on the shots while the division of shooting work holds up. This paper compares which play types are associated with each other, across entire games, over spells of several weeks. In those spells the largest gains in the absent player's play types often belong to reserves who had little of the ball beforehand (Section~\ref{sec:absorb}). The two findings can both be true. One is about who shoots in the minutes after a sudden exit. The other is about who initiates which actions over a longer absence. They are close enough that this paper should not claim the prior literature left shared responsibilities unmeasured.
+
+\subsection{Leadership and teammate productivity}
+
+Kocsoy (2024) asks whether the kind of leader a player is affects how much teammates depend on him. Using injuries and foul-outs as shocks, the study finds that productivity spillovers are concentrated among players who are both formally designated captains and All-Stars. Neither role alone is sufficient.
+
+This reinforces the idea that what makes a player hard to replace is not just his individual statistics. But leadership and structural influence are different things. Leadership may affect motivation and coordination. Structural influence records a player's specific contribution to which play types are associated with each other. A player who is structurally central need not be a leader, and vice versa.
+
+\subsection{Structural influence}
+
+The measurement framework comes from Zheman (2026). Each team's offense is represented by a matrix recording how often each player initiated each of eight play types. From that matrix, the paper derives a fingerprint: a summary of which play types tend to be initiated by the same players. Structural influence measures how much that fingerprint moves when one player's row is removed. A player with high structural influence is one whose presence is central to the pattern of how the offense is organized.
+
+The prior paper established the measure and examined how it relates to player roles and conventional statistics. It was based on a hypothetical: what the fingerprint would look like without that player, computed from games he actually played. It left open whether the same measure predicts what actually happens when he misses games.
+
+This paper tests that. The prior work did not show that a real absence matters for team production. It deleted a player's row from games he played and found an efficiency null: the structural change does not predict points per possession. It also split players by residual influence, structural load above what usage predicts, and it left that residual unused as a forecast of a real absence. The specific question here is whether a player's structural position in the offensive network, measured before an absence, predicts the magnitude of the structural disruption that follows. And if it does, whether that prediction comes from the fact that his initiations disappear, or from something the measure captures about how the remaining players will respond. Residual influence, recomputed on pre-absence games only, is not tested against usage in this paper. The role labels from the prior paper use the full season, including the absence, so they are context only (Appendix~\ref{app:audit}).
 
 \section{The measure and the test}
 \label{sec:measure}
 
 \subsection{Structural influence}
 
-The construction follows Zheman (2026). For each team-season, the initiation matrix $\Bmat$ has one row per player and one column per play type, using eight play types: transition, pick-and-roll, drive, post-up, spot-up, cut, putback, and pull-up. The entry $\Bmat_{p,k}$ counts how often player $p$ initiated play type $k$. The association between two play types is the min-overlap
+The construction follows Zheman (2026). The offense is represented by a matrix $\Bmat$ with one row per player and one column per play type, counting how often each player initiated each of eight play types: transition, pick-and-roll, drive, post-up, spot-up, cut, putback, and pull-up. Two play types are associated when the same players initiate both; the association between types $i$ and $j$ is the min-overlap
 \[
 O_{ij} \;=\; \sum_{p} \min\!\left(\Bmat_{p,i},\, \Bmat_{p,j}\right),
 \]
-which is large when the same players initiate both types. A fixed both-margins token shuffle, which preserves every player's total initiations and every play type's total, provides a null mean $E_{ij}$ and standard deviation $s_{ij}$ for each pair. The standardized fingerprint is
+which is large when the same players tend to initiate both. To put associations on a common scale, a randomization that preserves every player's total initiations and every play type's total provides a null mean $E_{ij}$ and standard deviation $s_{ij}$ for each pair. The standardized fingerprint is
 \[
 \Amat_{ij} \;=\; \frac{O_{ij} - E_{ij}}{s_{ij}}, \qquad \Amat_{ii} = 0 .
 \]
-A negative entry means two play types are initiated by different players more often than the shuffle would produce, a sign of role separation. A positive entry means the same players tend to initiate both. Structural influence compares the fingerprint of the full roster with the fingerprint after deleting player $p$'s row:
+A positive entry means the same players tend to initiate both types; a negative entry means different players do, a sign of role separation. Structural influence is how far this 28-cell fingerprint moves when one player's row is deleted:
 \[
-\Lpred(p) \;=\; 1 - \cos\!\left(\mathrm{vec}\,\Amat,\ \mathrm{vec}\,\Amat_{-p}\right),
+\Lpred(p) \;=\; 1 - \cos\!\left(\mathrm{vec}\,\Amat,\ \mathrm{vec}\,\Amat_{-p}\right).
 \]
-where the cosine is taken over the 28 off-diagonal cells. A large value means the offense's pattern of role separation and overlap depended on that player.
+A player with a large value is one whose presence shapes the pattern of role separation and overlap. Removing him changes who pairs with whom.
 
 \subsection{Realized displacement and the hypotheses}
 
-Presence is verified from on-court lineups: a player is present in a game if he appears in at least one of his team's offensive five-man units, and absent otherwise. For a player with a set of games played and a set of games missed, the comparison uses balanced samples. Let $m$ be the smaller of the number of absent games and half the number of present games. Repeatedly draw $m$ present games and $m$ absent games, compute the fingerprint of each, and record their cosine distance; the mean over draws is realized displacement $\Dreal$. The null draws two disjoint sets of $m$ games, both from the games the player played, and records the same distance. Balancing matters because a cosine computed from fewer games is noisier, so an unbalanced comparison would reward long absences for sampling variation alone.
+Whether a player was present in a game is verified from on-court lineups: he is present if he appears in at least one of his team's offensive five-man units. Realized displacement $\Dreal$ measures how far the fingerprint shifts between games he played and games he missed. Because longer absences produce more data and therefore more precise fingerprints, the comparison uses balanced samples: draw $m$ games from each side, where $m$ is the smaller of the number of absent games and half the present games. The null draws both sets from games he played, giving the displacement expected from sampling alone.
 
-The test has two hypotheses. The first (V1) is that absences restructure the offense beyond the null: more than 5 percent of player-seasons should sit above their own null 95th percentile, and the mean of $\Dreal$ minus each player's own null median should be positive. The second (V2) is that $\Lpred$ rank-correlates with $\Dreal$, both raw (V2a) and after residualizing both ranks on the numbers of absent and present games (V2b). The size-partial version exists because players who miss more games, or who play in larger samples, can move a cosine for reasons unrelated to their role. Inference treats the franchise as the cluster. Permutation $p$-values shuffle $\Dreal$ in franchise blocks, so that a team with many absent players cannot contribute many independent observations, and confidence intervals come from a bootstrap that resamples franchises.
+The test has two hypotheses. The first (V1) is that absences actually move the fingerprint beyond sampling noise: more than 5 percent of player-seasons should clear their own null 95th percentile, and the average excess should be positive. The second (V2) is that structural influence predicts the size of that movement: players with higher $\Lpred$ should have larger $\Dreal$. This is tested both as a raw rank correlation (V2a) and after adjusting for the number of games on each side of the split (V2b), since longer absences produce more data and can artificially inflate the measured displacement. Inference clusters at the franchise level throughout: permutation $p$-values shuffle outcomes in franchise blocks, and confidence intervals come from a bootstrap that resamples franchises.
 
 \subsection{Analysis sequence}
+\label{sec:sequence}
 
-The analyses were run in the following order. An initial test on 23 absences from 18 franchises met the first hypothesis but not the second (rank correlation $+0.288$, $p = 0.077$; size-partial $+0.253$, $p = 0.115$). The full pool in Section~\ref{sec:pool} was run afterward. The pre-absence design in Section~\ref{sec:forecast} was specified after the full-pool results had been seen; its eligibility rule and the case-selection rule were fixed, saved, and hashed before any spell outcome was computed. The checks in Section~\ref{sec:checks} were added after the main pre-absence results were known.
+The analyses were run in the following order. An initial test on 23 absences from 18 franchises confirmed that absences move the fingerprint beyond noise, but found no detectable rank relationship between structural influence and the size of that movement. The full-pool analysis in Section~\ref{sec:pool} was run afterward. The pre-absence design in Section~\ref{sec:forecast} was developed after the full-pool results were known; the eligibility rule and the case-selection rule were then fixed, saved, and verified before any individual absence outcome was computed. The robustness checks in Section~\ref{sec:checks} were added after the main pre-absence results were known. The restoration analysis in Section~\ref{sec:restore} was designed and run after all other results were complete. Its outcome measure was revised once, before any predictor was examined, after a placebo test revealed a bias in the original construction. The partial correlation that enters the floor as a covariate, the restoration means split by pre-absence load, and the rank correlation inside the low-load spells were computed from the saved spell outcomes after those results were known. They are descriptive checks on the same 148 spells, not a new sample.
 
 \section{Full-pool results}
 \label{sec:pool}
 
-\subsection{Sample}
-
-The inclusion rule is applied to every player-season in 2022--23, 2023--24, and 2024--25. Both the present-game and absent-game partitions must contain at least 300 initiations of the eight types, with at least six players initiating 20 or more. The player must have at least 15 games on each side of the split, at least 30 initiations of his own in games he played, and a balanced sample size $m$ of at least six. The 2025--26 season is excluded because on-court lineup data were never ingested for it. This leaves 986 player-seasons from all 30 franchises.
-
-Initiation counts are taken from possessions with a verified five-man lineup, the same possession file used for on-court analysis in Zheman (2026), rather than from the full initiation-edge table that produced the published values of structural influence. Each fingerprint uses 60 to 120 shuffles and each player-season uses 40 balanced replicates. These choices can move a cosine in the second decimal place.
-
-\subsection{Results}
-
-Table~\ref{tab:pool} reports the tests for the full eligible pool, and for rotation players (at least 15 minutes per game and 30 games).
+Every player-season from 2022--23 through 2024--25 is included if the player had at least 15 games on each side of his absence split, enough initiations for a stable fingerprint on both sides, and a balanced sample size of at least six games. The 2025--26 season is not in this sample. The absence tests use on-court lineups, and the lineup file used here covers 2022--23 through 2024--25. Zheman (2026) first treated 2025--26 as lacking full on-court coverage, then corrected that coverage, and still kept the season out of confirmatory tests. That paper lists a 2025--26 shaper roster as an exploratory addendum. This paper does not use the corrected 2025--26 lineups. A replication that freezes the specification below and runs it on 2025--26 has not been done. The sample that remains is 986 player-seasons from all 30 franchises. Initiation counts come from possessions with a verified five-man lineup, which is a slightly different source than the published measure; the difference can move a fingerprint value in the second decimal place but does not affect the sign or ranking. Table~\ref{tab:pool} reports the results for the full pool and for rotation players (at least 15 minutes per game across at least 30 games).
 
 \begin{table}[ht]
 \centering
@@ -115,28 +143,26 @@ Permutation $p$-values are the share of 5,000 franchise-block shuffles that meet
 \end{minipage}
 \end{table}
 
-The first hypothesis holds across the full pool and is not driven by a handful of stars. Under the null, 5 percent of player-seasons would clear their own 95th percentile; 16.4 percent do, and the mean excess displacement is $+0.035$ with a tight franchise-level interval. Because most of the pool consists of low-load players whose absence should matter little, the average excess is modest. High-load player-seasons ($\Lpred \ge 0.10$) are not reported separately. With only 63 of them, the subsample estimates were not stable across Monte Carlo settings. The split between deletion and reorganization was also computed only for the pre-absence spells, where high-load absences are examined directly (Section~\ref{sec:checks}).
+Absences do move the fingerprint beyond noise. The first hypothesis holds: 16.4 percent of player-seasons exceed their own null 95th percentile, against the 5 percent expected by chance. The average excess is modest because most players in the pool have low structural load and their absences do not reorganize the offense much.
 
-The second hypothesis holds in both samples. On the full pool, the size-partial rank correlation between structural influence and realized displacement is $+0.309$; no franchise-block shuffle in 5,000 reaches it, and the cluster-bootstrap interval runs from $+0.242$ to $+0.372$. Among rotation players it is $+0.357$. It also holds when the outcome is excess displacement over each player's own noise, which rules out the possibility that structural influence is merely tracking how noisy a particular team's fingerprint happens to be.
+The second hypothesis holds too. Structural influence predicts the size of realized displacement, with a size-partial rank correlation of $+0.309$ on the full pool and $+0.357$ among rotation players. No franchise-block permutation in 5,000 comes close to those values. The relationship also holds when the outcome is excess displacement above each player's own noise.
+
+This confirms that the measure lines up with real absences. But these full-season results use fingerprints that include games from the absence itself. Section~\ref{sec:forecast} asks whether the ranking survives when the measure is computed only from games before the absence, and what accounts for the relationship.
 
 \section{A pre-absence forecast}
 \label{sec:forecast}
 
 \subsection{The look-ahead problem}
 
-The season-level test, like the original paper, computes structural influence from an entire season. That is appropriate for asking whether the measure describes real absences, but it is not a forecast. A season-level fingerprint includes every game the team played, so the rows of the absent player's teammates already contain their initiations from the absence period. A team that wanted to use structural influence to prepare for an absence would only have the games played before it. If the full-season measure ranked absences well only because it partly observed them, the result would be of limited practical value.
-
-This section rebuilds the test so that every quantity on the prediction side is available before the absence begins.
+The full-season test has a potential flaw: the fingerprint is built from the entire season, including the games the player missed. That means the teammates' rows in the fingerprint already reflect how they played without him. A more honest test would compute the measure entirely from games before the absence started, and then see whether it predicts what happens afterward. This section does that.
 
 \subsection{Design}
 
-The unit of analysis is an absence spell: a run of at least 15 consecutive team games in which the player was absent from every on-court lineup, beginning after his first game for that team. The 15-game minimum matches the absence floor used above. For each spell, the pre-absence window consists of the games the player played for the same team earlier in the same season. Structural influence is recomputed on that window alone, using the initiation-edge table that produced the published measure, and is denoted $\Lpre$. The realized displacement compares the pre-absence window with the spell, using the same balanced construction, and the null draws both of its samples from the pre-absence window. No game after the spell enters any calculation.
+The unit of analysis shifts from the player-season to the absence spell: a stretch of at least 15 consecutive games in which the player missed every lineup, starting after his first appearance for that team in that season. For each spell, structural influence is recomputed from the games the player actually played before the absence, denoted $\Lpre$. Nothing from the absence or afterward is used. Realized displacement is then measured in the same way as before, comparing the pre-absence window with the spell, with the null again drawn from pre-absence games only. This yields 148 spells from 28 franchises.
 
-The eligibility rule is the same one, adapted to spells. The pre-absence window must contain at least 20 games and at least 50 initiations by the player, and both the window and the spell must pass the partition inclusion rule. Games with missing or sparse lineup data (fewer than 40 lineup possessions for the team) are treated as unknown: they neither interrupt a spell nor count toward it. A spell that runs to the end of the season is retained only if the player never appears for another team later that season, which excludes trades. When a player-season contains more than one eligible spell, the earliest is used. These rules yield 148 spells from 28 franchises.
+Two additional quantities help interpret what happens. Co-absence captures how much of the pre-absence offense was also unavailable during the spell. A value of 0.20 means roughly a fifth of the team's initiation volume came from teammates who were also missing at least part of the spell. This matters because a second simultaneous absence confounds the comparison. The low-load benchmark is the distribution of excess displacement among the 140 spells where $\Lpre < 0.10$. These are absences where the player had little structural importance, so they show what a typical low-structural-load absence looks like, independent of the player whose absence is being studied.
 
-Two descriptive quantities are added to interpret the outcomes. Co-absence measures how much of the pre-absence offense also went missing during the spell. For each teammate, it takes his share of the team's pre-absence initiations and multiplies it by the drop in his presence rate from the pre-absence window to the spell, then sums across teammates. A value of 0.20 means roughly a fifth of the pre-absence initiation volume belonged to teammates who were also unavailable. The low-load benchmark is the distribution of excess displacement among the 140 spells with $\Lpre < 0.10$, and it describes what a typical absence by a player of little structural importance looks like under this design.
-
-\subsection{Results}
+\subsection{The ranking}
 
 Table~\ref{tab:forecast} reports the pool-level evaluation.
 
@@ -167,22 +193,33 @@ Intervals are franchise cluster bootstraps with 2,000 draws. The franchise-block
 \end{minipage}
 \end{table}
 
-Structural influence computed only from games before the absence ranks realized displacement at $+0.353$ after the size control, a value close to the rotation-player estimate from the full pool. On the same spells the pre-absence correlation is higher than the full-season one ($+0.357$ against $+0.288$ in raw form), but the two measures are correlated at $+0.608$ and a paired franchise bootstrap does not distinguish them: the difference is $+0.069$ with an interval from $-0.122$ to $+0.250$, and $+0.098$ $[-0.074,\ +0.271]$ in size-partial form. The pre-absence measure does at least as well as the full-season measure, so the season-level result was not borrowing its strength from the period it was predicting, but it cannot be said to do better.
+Structural influence computed only from pre-absence games still ranks realized displacement, with a size-partial rank correlation of $+0.353$. This is close to the full-pool rotation-player estimate, and the ranking holds even when co-absence is controlled. The pre-absence measure appears to correlate slightly higher than the full-season version ($+0.357$ versus $+0.288$ in raw form), but a paired comparison cannot distinguish the two: the confidence interval on the difference includes zero. The right conclusion is that computing the measure strictly from pre-absence games is no worse than using the full season, which means the full-season result was not inflated by looking at the absence period. The 148 spells come from the same seasons as the full pool, so this is not an independent replication. What it adds is a strict time ordering: the measure is computed before the absence, and the outcome is measured after.
 
-Simultaneous roster loss is common. The median spell has a co-absence of 0.19, and a tenth of spells exceed 0.39. Co-absence raises realized displacement (rank correlation $+0.278$), which is unsurprising, since an offense that loses several players at once will reorganize more. It is essentially unrelated to pre-absence structural influence (rank correlation $-0.065$), so it adds noise to the comparison rather than manufacturing the relationship. Controlling for it raises the size-partial correlation to $+0.393$, and in the 31 spells where less than a tenth of the pre-absence offense was also missing, the correlation is $+0.535$. This is not separate support for the measure as a model of adaptation. When few teammates change at once, realized displacement stays closer to the deletion the measure computes (Section~\ref{sec:checks}), so the floor holds better.
-
-The noise line requires more care under time ordering. Because the null is drawn entirely from the pre-absence window, and the spell always comes later in the season, any drift in an offense over the course of a season counts as displacement. As a result, 41 percent of low-load spells (57 of 140) exceed their own 95th percentile. The noise line is therefore too permissive to classify individual absences on its own. The low-load benchmark addresses this: its median excess is $+0.043$, its 90th percentile $+0.152$, and its 95th percentile $+0.226$. Against that benchmark, high-load absences stand out: the mean excess of the eight spells with $\Lpre \ge 0.10$ is $+0.212$, roughly three times the low-load mean of $+0.067$. All eight also cleared their own noise line, but given the low-load rate that fact carries little information on its own.
-
-These 148 spells come from the same three seasons as the 986 player-seasons in Section~\ref{sec:pool}, so the pre-absence analysis is not independent confirmation. What it adds is temporal discipline. The forecast is built entirely from information available at the moment the absence begins, and it still ranks the outcome.
-
-\subsection{What drives the ranking}
+\subsection{The mechanical floor}
 \label{sec:checks}
 
-Table~\ref{tab:checks} reports six checks on the 148 spells. Each uses the same balanced construction, the size-partial correlation, and franchise-level inference as Table~\ref{tab:forecast}.
+The ranking lines up with the deletion, and that is close to what the measure is built to do. When a player is out, he initiates nothing, so his initiations disappear mechanically. A floor measure captures that directly: it compares two sets of pre-absence games, one of them with the player's row removed and every teammate left unchanged. This floor is not a real absence. It is the same leave-one-out operation as structural influence, applied to a balanced pre-absence sample. A strong correlation between $\Lpre$ and the floor is therefore close to definitional. The result that is not definitional is whether anything beyond the deletion is detected.
+
+Realized displacement divides into three parts, and the split is exploratory. About half is ordinary sampling noise (51 percent of mean $\Dreal$), the kind that appears even when comparing two sets of games the player played. About a sixth (16 percent) is the additional shift produced by the deletion above that noise. The remaining third (33 percent) is change the deletion does not account for. That third is an unexplained remainder. It is not identified as something the remaining players did. Of the displacement above each spell's own noise, the deletion accounts for 32 percent, with franchise-bootstrap interval $[26\%,\ 41\%]$. The other two-thirds is the unexplained remainder.
+
+Structural influence tracks the deletion. It correlates with the floor at $+0.432$. Subtracting the floor from $\Dreal$ and correlating the difference with $\Lpre$ gives $+0.082$, interval $[-0.104,\ +0.251]$. That subtraction assumes the floor enters with a slope of one. Putting the floor in as its own term, and also controlling the numbers of spell and pre-absence games, gives a partial rank correlation of $+0.10$, interval $[-0.07,\ +0.27]$. Both intervals include zero, and both still reach about $+0.25$. The association beyond the floor is not detectable in this sample. It is not shown to be zero. High-load spells are where the deletion dominates the point estimate: 79 percent of their above-noise displacement is the deletion, against 24 percent among the 140 spells below $0.10$. The 79 percent figure uses eight spells. Its interval is $[61\%,\ 117\%]$, which is wide enough to include shares above the whole above-noise change, so it is descriptive only.
+
+The same 140 low-load spells still show a ranking. The rank correlation of $\Lpre$ with $\Dreal$ inside that group is $+0.29$, interval $[+0.14,\ +0.41]$. The measure is not only a flag at $0.10$. The association is weaker than in the full set of 148, and this split was not specified in advance.
+
+Figure~\ref{fig:floor} puts the same comparison in one picture: realized displacement and the floor against $\Lpre$, and the three-part split of the mean.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_floor_decomposition.pdf}
+\caption{Exploratory floor decomposition, 148 absence spells. Left: realized displacement and the mechanical floor against pre-absence structural influence. Right: mean realized displacement split into sampling noise, the deletion above that noise, and the unexplained remainder. High load is $\Lpre \ge 0.10$ (eight spells).}
+\label{fig:floor}
+\end{figure}
+
+The checks in Table~\ref{tab:checks} confirm that the ranking is not a restatement of usage, not a by-product of offenses that were already drifting before the absence, and not produced by spells with high simultaneous roster loss.
 
 \begin{table}[ht]
 \centering
-\caption{Checks on the pre-absence ranking, 148 absence spells}
+\caption{What carries the pre-absence ranking, 148 absence spells}
 \label{tab:checks}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\linewidth}rrccc}
@@ -191,8 +228,6 @@ Check & Spells & Franchises & Correlation & 95\% interval & Perm.\ $p$ \\
 \midrule
 Also controlling usage & 148 & 28 & $+0.356$ & $[+0.214,\ +0.468]$ & 0.0005 \\
 Top usage tercile only & 50 & 25 & $+0.521$ & $[+0.288,\ +0.700]$ & 0.0010 \\
-Excluding season-ending spells & 63 & 27 & $+0.549$ & $[+0.373,\ +0.680]$ & 0.0005 \\
-Pre-absence window of at least 30 games & 98 & 28 & $+0.317$ & $[+0.145,\ +0.468]$ & 0.0035 \\
 Also controlling the drift placebo & 148 & 28 & $+0.345$ & $[+0.182,\ +0.480]$ & 0.0005 \\
 \midrule
 $\Lpre$ and the drift placebo & 148 & 28 & $+0.094$ & $[-0.043,\ +0.218]$ & 0.30 \\
@@ -203,51 +238,226 @@ $\Lpre$ and $\Dreal$ minus the mechanical floor & 148 & 28 & $+0.082$ & $[-0.104
 
 \vspace{0.4em}
 \begin{minipage}{0.92\linewidth}\footnotesize
-All rows control the numbers of spell and pre-absence games. Intervals are franchise cluster bootstraps with 2,000 draws; permutation $p$-values use 2,000 franchise-block shuffles. The drift placebo and the mechanical floor use 20 balanced replicates per spell.
+All rows control the numbers of spell and pre-absence games. Intervals are franchise cluster bootstraps with 2,000 draws; permutation $p$-values use 2,000 franchise-block shuffles. The drift placebo and the mechanical floor use 20 balanced replicates per spell. Season-ending spells and window length are in Appendix~\ref{app:checks}.
 \end{minipage}
 \end{table}
 
-\paragraph{Usage.} Structural influence is correlated with usage ($+0.308$), and six of the eight high-load spells belong to players in the top usage tercile (usage of at least 0.222). Controlling for usage leaves the correlation at $+0.356$, and within the top tercile alone it is $+0.521$, so the ranking is not a restatement of usage. Above the threshold, however, the high-load group consists mostly of high-usage players, and with eight spells the evidence there cannot separate the two.
+\paragraph{Usage.} Structural influence is correlated with usage, and most high-load spells involve high-usage players. Controlling for usage barely changes the correlation, and restricting to the top usage tercile raises it to $+0.521$. The ranking is not simply tracking how much a player uses the ball. Above the 0.10 threshold, however, structural load and usage are difficult to separate with only eight spells.
 
-\paragraph{Season-ending absences and window length.} Of the 148 spells, 85 (57 percent) run to the end of the regular season. Dropping them raises the correlation to $+0.549$ across 63 spells. Requiring a pre-absence window of at least 30 games leaves 98 spells and a correlation of $+0.317$.
+\paragraph{Drift, and the low-load benchmark.} Offenses drift over the course of a season. Because absence spells always come after the pre-absence window, any natural drift appears as displacement. A check that compares the first half of the pre-absence window to the second half, with the player present in both, confirms that structural influence does not predict that kind of drift ($p = 0.30$), and controlling for it leaves the main correlation unchanged. Drift does, however, make the player's own null threshold too easy to clear: 41 percent of low-load spells still exceed the null 95th percentile. The low-load benchmark, which pools the 140 spells below the 0.10 threshold, provides a more informative reference. High-load absences stand above it on excess displacement: mean excess $+0.212$ against $+0.067$ for the low-load spells, about three times. Mean realized displacement itself is $+0.285$ against $+0.145$, closer to twice. The ``three times'' figure is the excess, not the raw displacement. Part of the gap is the deletion, as the split above shows. Drift is one reason the unexplained remainder should not be read as teammate adaptation.
 
-\paragraph{Drift.} A placebo compares the first and second halves of the pre-absence window, all of them games the player played, using the same balanced construction. Structural influence does not predict that drift ($+0.094$, $p = 0.30$), and controlling for it leaves the correlation at $+0.345$. The ranking is not a by-product of offenses that were already changing before the absence.
+\paragraph{Simultaneous roster loss.} Roughly half of all spells have a co-absence above 0.19, meaning nearly a fifth of the pre-absence initiation volume came from teammates who were also unavailable. Co-absence raises displacement and is nearly unrelated to structural influence, so it adds noise rather than manufacturing the correlation. Controlling for it strengthens the relationship slightly. When co-absence is low, the correlation rises to $+0.535$, which reflects the floor holding better when fewer teammates are disrupted at once.
 
-\paragraph{The mechanical floor.} During an absence the player's initiations are zero by construction, so part of realized displacement is the deletion itself rather than any response by teammates. The floor measures that part directly. It compares $m$ pre-absence games with $m$ other pre-absence games from which the player's row has been deleted, with every teammate's initiations left as they were, so it contains the sampling noise of the null plus the deletion and nothing else. Across spells its mean is 0.102, against a realized mean of 0.152 and a mean null median of 0.078. Realized displacement therefore divides into three parts: sampling noise (0.078, 51 percent of the total), the deletion above noise (0.024, 16 percent), and change beyond the floor (0.051, 33 percent). Measured against displacement above noise, the deletion accounts for 32 percent (cluster-bootstrap interval 26 to 41 percent; per-spell median 31 percent) and change beyond the floor for the remaining two-thirds. The split differs sharply by load. In the eight high-load spells the deletion is 0.167 and accounts for 79 percent of displacement above noise, while in the 140 low-load spells it is 0.016 and accounts for 24 percent.
+\paragraph{Incremental value.} Adding structural influence to conventional statistics (initiation share, usage, minutes, points, and on/off ratings) raises out-of-sample $R^2$ for displacement from $0.121$ to $0.156$, a gain of $+0.035$ with interval $[-0.058,\ +0.117]$ (148 spells). A franchise permutation gives $p = 0.010$, but the pre-specified pass rule requires the interval to exclude zero, and it does not. That rule is Section 6 of the analysis plan (\texttt{opponent\_scouting/ANALYSIS\_PLAN\_REVISED.md}): a test passes only if the point estimate favors structural influence, the franchise-bootstrap interval excludes zero, and the Holm-adjusted permutation $p$-value is below $0.05$. The plan and the results were committed together on 2 November 2026 (\texttt{beadf676}), so the repository does not contain an earlier hash that freezes the rule by itself. Section~\ref{sec:sequence} is the record of what was fixed before outcomes were computed. The word in that section is pre-specified, not pre-registered. The play-type mix barely moves. On the evaluation possessions, the pre-absence mix has log-loss $1.871$ and the spell's own mix, an in-sample ceiling, has log-loss $1.852$. That gap is $0.019$ nats, about 1 percent. Deleting the absent player from the forecast changes the log-loss by $+0.00009$. The team does not shift which play types it runs in a way that improves the forecast.
 
-Realized displacement exceeds the floor in 78 percent of spells, so the rest of the roster does add change, but the amount is not detectably related to structural influence. The floor correlates with $\Lpre$ at $+0.432$, while realized displacement minus the floor correlates at $+0.082$, with an interval that includes zero. High-load spells exceed the floor by $+0.044$ on average and low-load spells by $+0.051$, a difference of $-0.007$ $[-0.086,\ +0.042]$. The pre-absence ranking therefore comes from the deletion: structural influence reproduces what leaves with the player, and it is not shown to rank the reorganization the remaining roster adds, which is the larger part of above-noise displacement in most spells. The full-pool outcome in Section~\ref{sec:pool} contains the same deletion by construction; the floor was not computed for it.
+\section{Teammate restoration after an absence}
+\label{sec:restore}
 
-\paragraph{Incremental value.} A companion analysis tested whether the pre-absence measure adds information beyond conventional statistics, out of sample and leaving each franchise out in turn. Adding $\Lpre$ to the absent player's initiation share, usage rate, minutes, points, and on/off ratings raised the out-of-sample $R^2$ for structural displacement from 0.12 to 0.16. The gain passed a franchise-block permutation test, but its cluster-bootstrap interval included zero ($-0.06$ to $+0.12$), so incremental value over those statistics is suggestive rather than established.
+The ranking is the deletion of the player's initiations. A separate question is whether teammates rebuild any of the relationships that deletion removes. Chen and Garg (2018) motivate that question from the other side of the absence. Their account is that losing a star interrupts organizational myopia and starts a search for new routines, which is why performance can be higher after the player returns. Restoration asks the prior question: while he is out, does the offense move back toward the relationships he held, or does it leave them behind?
 
-\paragraph{Pattern.} The same analysis compared the leave-one-out fingerprint with the unchanged pre-absence fingerprint as forecasts of the post-absence fingerprint. The leave-one-out was closer in seven of the eight high-load spells but in only 49 percent of all 148, so the pattern forecast is informative only above the high-load threshold. Neither structural influence nor any other pre-absence information tested improved a forecast of the post-absence play-type mix, which changed little: the pre-absence mix came within about one percent, in log-loss, of the best constant forecast built from the outcome itself.
+\subsection{Measure}
+
+The measure compares three fingerprints, each reduced to a unit-length vector over the 28 off-diagonal cells. The reference fingerprint $P$ is from pre-absence games with every player included. The counterfactual $C$ removes the absent player's row and scales down each teammate's row to reflect any drop in that teammate's own availability during the spell; it represents the same remaining players doing exactly what they did before. The spell fingerprint $S$ is from the absence itself. Write $d = P - C$ for the direction that undoes the deletion, and $\Delta = S - C$ for the teammate response. Restoration is the recovery fraction
+\begin{equation}
+\label{eq:restore}
+R \;=\; \frac{\langle \Delta,\, d \rangle}{\|d\|^2}.
+\end{equation}
+This is the scalar projection of the response onto the deletion, divided by the squared length of the deletion. It is not a cosine. If $S = P$, then $\Delta = d$ and $R = 1$: the response has fully replaced the deletion. If $S = C$, then $R = 0$: the response has no component along $d$. A value of $0.2$ means that component has one-fifth the length of the deletion. A negative value means the offense moved further from $P$ along $d$. A cosine between $\Delta$ and $d$ would answer a different question, how aligned the response is, and would not support the statement that a fifth of the deletion was recovered. The reported estimates use the cross-fitted version of \eqref{eq:restore}: $d$ is estimated on one random half of the pre-absence games and $C$ on the other.
+
+Nothing in that calculation stabilizes a small denominator. A replicate is skipped only when a fingerprint cannot be built. If $\|d\|$ is exactly zero, $R$ is undefined; that did not occur in these spells. A deletion direction that is mostly sampling noise can still make $\|d\|$ small and the ratio heavy-tailed. That is the relevant worry for spells with $\Lpre < 0.02$. In this sample the ratio did not run off: restoration in those 95 spells ranges from $-0.83$ to $1.18$, with no value beyond $2$ in absolute value, and the median absence-minus-placebo difference ($0.19$) matches the mean. The tight interval below is the precision of the mean across 95 spells. It is not evidence that the ratio for any one low-load spell is stable.
+
+One design feature matters for plausibility. An offense's fingerprint is nearly unchanged when every player simply initiates more of the same things. Scaling up all teammates' volumes by 25 percent moved the fingerprint by essentially the same amount as game-to-game noise. That means restoration only registers when teammates take on different combinations, not just more volume.
+
+The construction also required a correction. A first version that estimated both the deletion direction and the counterfactual from the same games showed restoration of $+0.43$ in a placebo with no absence. The problem was shared sampling noise: both estimates came from the same data, so random fluctuations pushed them together artificially. The reported version uses cross-fitting, splitting the pre-absence games at random in each replicate, so the deletion direction and the counterfactual come from different halves. Every result is also compared with a placebo where the player was present throughout, constructed to contain the same deletion and the same seasonal drift without any real absence.
+
+\subsection{Results}
+
+\begin{table}[ht]
+\centering
+\caption{Teammate response during 148 absence spells}
+\label{tab:restore}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\linewidth}ccc}
+\toprule
+ & Absence & Placebo & Difference [95\% interval] \\
+\midrule
+Restoration, mean & $+0.186$ & $+0.013$ & $+0.173$ $[+0.085,\ +0.262]$ \\
+\quad $\Lpre < 0.02$ (95 spells) & $+0.177$ & $-0.015$ & $+0.192$ $[+0.094,\ +0.290]$ \\
+\quad $\Lpre \ge 0.02$ (53 spells) & $+0.202$ & $+0.062$ & $+0.140$ $[-0.035,\ +0.304]$ \\
+\quad $\Lpre \ge 0.10$ (8 spells) & $+0.169$ & $+0.076$ & $+0.093$ $[-0.047,\ +0.272]$ \\
+Spells with restoration above zero & 72\% & 53\% & \\
+Reorganization unrelated to the deletion, equal-size windows & 0.462 & 0.406 & $+0.056$ $[+0.034,\ +0.080]$ \\
+Teammate response distance, cross-fitted & 0.151 & 0.139 & $+0.012$ $[-0.004,\ +0.030]$ \\
+\midrule
+\multicolumn{4}{l}{Split-half reliability (Spearman-Brown corrected)} \\
+\quad Restoration, all spells & 0.32 & & \\
+\quad Restoration, 53 spells with $\Lpre \ge 0.02$ & 0.01 & & \\
+\quad Excess reorganization (upper bound) & 0.38 & & \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\begin{minipage}{0.92\linewidth}\footnotesize
+Intervals are franchise cluster bootstraps with 2,000 draws. Restoration is cross-fitted. The three load splits were computed from the saved spell outcomes after the pooled row was known. Reorganization is the length of the teammate response orthogonal to the deletion direction. The equal-size comparison uses the later half of the pre-absence window as the reference for the absence; its placebo uses the earlier half as the reference and the later half as the outcome. Independent halves pair odd pre-absence games with odd spell games and even with even; the excess-reorganization halves share reference games, so its reliability is an upper bound.
+\end{minipage}
+\end{table}
+
+On the full set of 148 spells, teammates partially rebuild the absent player's structural relationships. Cross-fitted restoration averages $+0.186$ during real absences and $+0.013$ in the no-absence placebo, a difference of $+0.173$ with interval $[+0.085,\ +0.262]$. Under \eqref{eq:restore}, that difference is about a fifth of the deleted length recovered, relative to the placebo. Restoration is positive in 72 percent of real absence spells and 53 percent of placebos. The complement is not a separate finding that four-fifths stays deleted in every spell. It is the same average, read from the other side, and it is an average across spells of very different size.
+
+The average is estimated mainly from low-load spells. It is similar, and less precise, elsewhere. Among the 95 spells with $\Lpre < 0.02$, the absence-minus-placebo difference is $+0.192$, interval $[+0.094,\ +0.290]$, and raw restoration is $+0.177$. Among the 53 spells with $\Lpre \ge 0.02$, the difference is $+0.140$, interval $[-0.035,\ +0.304]$, and raw restoration is $+0.202$. The point estimates are close. What differs is the width. The contrast, low-load minus the rest, is $+0.052$ for the placebo-adjusted difference, interval $[-0.14,\ +0.27]$, and $-0.025$ for raw restoration, interval $[-0.17,\ +0.13]$. Those intervals include zero, so ``not distinguishable from the placebo'' in the higher-load group is not evidence that the two strata differ. Among the eight spells with $\Lpre \ge 0.10$ the difference is $+0.093$, interval $[-0.047,\ +0.272]$, which is the same fact with even less precision. Split-half reliability in the $\Lpre \ge 0.02$ group is $0.01$, against the $0.40$ bar set in advance, so a single absence in that group still cannot be measured. The pooled fifth is an average identified mostly where there are more spells. It is not a finding that recovery is confined to noise-sized deletions.
+
+Teammates also change their relationships in ways unrelated to the absent player, but only slightly more than in the placebo. One comparison shows a clear excess ($+0.056$); the more conservative cross-fitted version shows a difference of $+0.012$, interval $[-0.004,\ +0.030]$, which includes zero. That is the row in Table~\ref{tab:restore} that blocks reading the unexplained remainder in Section~\ref{sec:checks} as a teammate response. The pattern comparison does not establish a broad reorganization. The restoration average stands, with the precision limit just stated.
+
+This measure describes the fingerprint, which records which play types tend to be initiated by the same players. It does not identify which teammate did the rebuilding or whether the team's basketball "role" for that position changed.
+
+\subsection{Individual absences}
+
+The average is real; the per-absence measurement is too noisy to use. A requirement of 0.40 split-half reliability was set before any predictor of restoration was examined. Restoration has a reliability of 0.32 overall, and about zero among the spells with large enough deletions to estimate a stable direction. That is below the threshold. No predictor was tested as a result. Three had been specified in advance: how fully the remaining rotation already combined the absent player's most important play-type pairs, whether the team had a second hub, and how unique the absent player was relative to his teammates. None was evaluated, because the outcome they would need to predict cannot be measured reliably from 15- to 40-game absences over three seasons. Answering the question of which offenses rebuild more would require roughly twice as many spells as are available.
+
+\section{Who takes over}
+\label{sec:absorb}
+
+No tested pre-absence rule identifies which teammate takes over the missing player's initiations. The candidate pool is the same for every rule and for the chance baseline: a teammate who was on the roster in the five games before the absence and who had at least 100 pre-absence initiations. The largest gainer is the member of that pool with the largest increase in per-game initiations in the absent player's two main play types. The closest profile match inside the same pool was that gainer in 28 of 148 spells, 19 percent. With an average of 7.6 candidates, chance is 14 percent, about 21 spells. A one-sided binomial test of 28 successes against a constant 14 percent rate gives $p = 0.058$. Using each spell's own candidate count, the expected number of hits is 20.3 and the one-sided $p$-value is $0.047$. Both calculations treat spells as independent, so they are not the franchise-clustered inference used elsewhere. The margin is small enough that a reader can call it either a weak excess or noise, and the rule failed in the high-load cases that were checked one by one. Simpler rules, still inside the same pool, did worse. The teammate with the most minutes beforehand was the gainer 3 percent of the time. The teammate with the most initiations beforehand: 5 percent. Same position, most minutes: 7 percent. Those rules pick players who already have the ball. A player at the top of the minutes or initiation list has little spare capacity, so a miss is informative about those rules and is not a test of whether an underused teammate can be named in advance. A spare-capacity rule, and a conditional logit with franchises held out, were not run. The conclusion is that the rules that were tested do not beat chance. It is not that no pre-absence information could.
+
+The case narratives below name the largest gainer with no 100-initiation floor. That is a different pool. Thomas Bryant, the largest gainer in Anthony Davis's play types, averaged 2.6 initiations a game over the 24-game pre-absence window and is under the floor, so the profile-match rule could not have selected him and he is not in the 19 percent comparison. In the hub absences that were written up, the unrestricted gainers were often reserves of that kind. Inside the eligible pool, the best description of who gained initiations is a change in minutes during the spell, not before it. The eligible teammate whose minutes increased most was the largest eligible gainer in 66 percent of spells. That can only be observed after the absence has started, and part of it is mechanical: more minutes produce more initiations. It is a description of what happened, not a prediction of what will.
 
 \section{Individual cases}
 \label{sec:cases}
 
-A rank correlation across 148 spells says that the forecast is informative on average. A team considering whether to use it needs to know how it behaves for a particular player. This section examines eleven absences in detail.
+The pool-level tests say the measure ranks absences, and that the ranking comes from the deletion. Five individual absences show what that looks like in practice. Cases were selected before any outcome was computed, following a fixed rule: the three absences with the highest $\Lpre$, plus cases near the 90th, 75th, 50th, 25th, and 10th percentiles, using distinct players. Three supplementary high-load cases were also fixed in advance. This text covers Jalen Brunson, Anthony Davis, Victor Wembanyama, Jakob Poeltl, and Isaiah Livers. The other six are in Appendix~\ref{app:cases}.
 
-\subsection{Selection}
-
-Case selection was fixed before any outcome was computed and was saved and hashed before the outcome stage ran. The eight primary cases are the three spells with the highest $\Lpre$ in the eligible pool, followed by the spells closest to the 90th, 75th, 50th, 25th, and 10th percentiles of $\Lpre$, using distinct players. This design deliberately includes low-load players, whose absences should matter little, as controls.
-
-Three further high-load spells, Devin Booker, Victor Wembanyama, and Tyrese Maxey, were fixed as a supplementary set before any outcome was computed.
-
-\subsection{How the forecast and the outcome are compared}
-
-Each case is assessed on three dimensions. Magnitude is assessed by realized excess displacement, read against both the player's own noise and the low-load benchmark. Pattern is assessed by comparing the predicted and realized changes in the 28 cells of the fingerprint. Absorption is assessed by asking whether the teammate who looked most similar before the absence was the one who took over.
-
-The pattern comparison requires one technical adjustment. Standardized fingerprint entries grow with the square root of the sample size, so a fingerprint built from a 20-game spell has smaller entries than one built from a 50-game window simply because it contains fewer games, and the leave-one-out has smaller entries because it removes a player's initiations. Raw differences between fingerprints therefore partly reflect sample size. To avoid this, every cell-level comparison scales the 28-cell vector to unit length, which is the same normalization the cosine distance already applies. The predicted change is the unit-length leave-one-out fingerprint minus the unit-length pre-absence fingerprint, and the realized change is the unit-length spell fingerprint minus the same pre-absence fingerprint. Their correlation across the 28 cells is the direction match. Because the player's initiations are absent from the spell by construction, a direction match near one means that teammates largely kept their pre-absence roles, and a lower match means that the roster also reorganized in ways the deletion does not contain. Two benchmarks accompany it. A sampling placebo replaces the realized change with the difference between a random subset of pre-absence games and its complement, which shows how well pure noise would appear to match. A specificity check correlates the realized change with every teammate's own leave-one-out, and the rank of the absent player among them indicates whether the reorganization resembles his removal more than anyone else's.
-
-The classification uses only thresholds defined in advance. A forecast is ``high'' if $\Lpre \ge 0.10$, the high-load threshold from the original paper. A case is labeled confounded if co-absence exceeds 0.40, meaning that at least two-fifths of the pre-absence offense was also missing.
-
-\subsection{Results}
-
-Table~\ref{tab:cases} summarizes the eleven cases. Appendix~\ref{app:cases} gives the pre-absence dependencies, the largest predicted and realized cell changes, and the absorption results for each case.
+Each case is assessed on two dimensions. Magnitude asks whether the offense moved more than a typical low-load absence would, using the low-load benchmark as the standard. Pattern asks whether the leave-one-out fingerprint named the right play-type relationships: the cells that were predicted to move, did they move? The direction match measures the correlation between predicted and realized changes across the 28 cells, with a placebo to show what a random match would produce. A case is flagged as confounded when co-absence exceeds 0.40, meaning at least two-fifths of the pre-absence offense was also unavailable during the spell.
 
 \begin{table}[ht]
 \centering
-\caption{Eleven pre-absence forecasts and their outcomes}
+\caption{Five pre-absence forecasts and their outcomes}
 \label{tab:cases}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrl}
+\toprule
+Player & Team, season & $\Lpre$ (pct.) & Spell games & $\Dreal$ & Excess & Low-load pct. & Co-abs. & Direction [p95] & Spec. rank & Classification \\
+\midrule
+J.\ Brunson & NYK 2024--25 & 0.213 (99) & 15 & 0.312 & $+0.200$ & 92 & 0.06 & 0.75 [0.49] & 1/9 & Accurate high \\
+A.\ Davis & LAL 2022--23 & 0.371 (100) & 20 & 0.271 & $+0.199$ & 92 & 0.18 & 0.88 [0.37] & 1/11 & Accurate high \\
+V.\ Wembanyama & SAS 2024--25 & 0.112 (96) & 30 & 0.229 & $+0.153$ & 91 & 0.04 & 0.29 [0.38] & 2/15 & Magnitude right, pattern wrong \\
+J.\ Poeltl & TOR 2023--24 & 0.302 (99) & 19 & 0.445 & $+0.378$ & 100 & 0.52 & 0.47 [0.76] & 1/16 & Confounded \\
+I.\ Livers & DET 2023--24 & 0.014 (51) & 21 & 0.131 & $-0.018$ & 3 & 0.30 & 0.22 [0.66] & 8/13 & Accurate low \\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.4em}
+\begin{minipage}{0.95\linewidth}\footnotesize
+$\Lpre$ percentile is within the 148-spell pool. Low-load pct.\ is the percentile of the case's excess displacement among the 140 spells with $\Lpre < 0.10$. Direction is the correlation between predicted and realized unit-length cell changes, with the 95th percentile of the sampling placebo in brackets. Specificity rank 1 means the realized change resembles this player's leave-one-out more than any teammate's. Wembanyama was in the supplementary set, fixed before outcomes were computed. Livers's spell-games entry is the 21 games with a lineup record. The calendar spell is 32 games; 11 have no lineup file and are skipped.
+\end{minipage}
+\end{table}
+
+\paragraph{Jalen Brunson, New York, 2024--25.} Brunson was central to the Knicks' offense in a structural sense, not just statistically. Over the 61 games before his absence he accounted for nearly half of all drives and pull-ups, and his removal was predicted to change how spot-ups and pull-ups related to each other, how transition and drive plays paired, and a handful of other cell relationships. When he missed 15 games in March and early April 2025, with almost no other players out at the same time, the offense reorganized substantially. The spot-up and pull-up relationship shifted by almost exactly the forecast amount, and the overall pattern of change correlated with the leave-one-out prediction more than with any of his eight teammates' removals. The one thing the forecast missed was who picked up the slack: the closest profile match on the roster initiated fewer plays in Brunson's types, while OG Anunoby stepped up significantly.
+
+\paragraph{Anthony Davis, Los Angeles Lakers, 2022--23.} Davis had the highest structural influence in the entire 148-spell pool. His role in the pre-absence offense was distinctive: he initiated 52 percent of Laker post-ups and 40 percent of their cuts, and almost none of their spot-ups (Table~\ref{tab:casedetail}). That meant the team's fingerprint relied on him to keep post-ups and spot-ups in separate hands. The leave-one-out predicted that separation would collapse when he was out. It did. The relationship between post-ups and spot-ups shifted close to the predicted amount, drives rose substantially as post-ups fell, and the overall direction match of 0.88 was the highest of the eleven cases. Thomas Bryant absorbed the most in Davis's key play types. He averaged 2.6 initiations per game over the 24-game pre-absence window, under the 100-initiation floor, so he is not a candidate in the pool test of Section~\ref{sec:absorb}. LeBron James, the closest profile match inside that pool, was not the largest gainer.
+
+\paragraph{Victor Wembanyama, San Antonio, 2024--25.} Wembanyama's absence shows where the forecast succeeds and where it fails. His structural influence was high (96th percentile), and his 30-game absence, with almost no other roster loss, produced a large reorganization, exactly what the measure predicted. That part was right. But the specific relationships that changed were not the ones the leave-one-out named. The biggest shifts involved play-type pairings that had been neutral before his absence, not the ones he had been holding together. Part of the reason is that De'Aaron Fox, who had arrived by trade during the pre-absence window, reshaped the offense in ways the fingerprint could not have foreseen. The measure predicts the size of the disruption, not the direction the remaining roster takes.
+
+\paragraph{Jakob Poeltl, Toronto, 2023--24.} Poeltl had high structural influence, and his absence produced the largest realized displacement of any case. But his season-ending absence also coincided with the loss of Pascal Siakam, OG Anunoby, Scottie Barnes, and Dennis Schr\"oder, who together accounted for more than half of the team's pre-absence initiations. The offense reorganized massively, but most of that reorganization cannot be attributed to Poeltl's absence specifically. The direction match sat inside the placebo range. This case illustrates how co-absence confounds the forecast, and why it should not be counted as a success even though both the prediction and the outcome were large.
+
+\paragraph{Isaiah Livers, Detroit, 2023--24.} Livers is the negative control: a low-structural-load player whose absence should not reorganize the offense, and the games with lineup records did not. Eleven of the 32 games in the calendar spell have no lineup file and are skipped (Table~\ref{tab:casewindows}), so the comparison uses 21 games, about two-thirds of the spell. That is a real hole in a case offered as a control. On the games that remain, 30 percent of the pre-absence initiation volume came from teammates who were also unavailable, and newcomers filled more than a quarter of the offense, and the fingerprint barely moved. Roster disruption on those 21 games did not produce structural displacement. The skipped third of the spell is not in that statement.
+
+\section{Two comparisons from the original paper}
+\label{sec:related}
+
+Zheman (2026) compared lineups with a player on the floor and off it within the same games he played. That within-game comparison is a different question from this one: a substitution typically removes several players together, whereas a missed game removes only the one player. This paper does not re-run the within-game analysis.
+
+The original paper also found that structural load predicts how the offense reorganizes without predicting scoring efficiency. The absence sample agrees, and the coefficients are these. On the 148 spells, the partial rank correlation of $\Lpre$ with the change in points per possession, controlling for conventional features, opponent strength, home share, and rest, is $-0.040$, interval $[-0.212,\ +0.166]$, permutation $p = 0.62$. A minimum correlation of about $0.23$ would have been detectable. On a separate present-versus-absent pool of 915 player-seasons (at least 15 absent games and 20 present games, with a stable fingerprint on both sides), the partial correlation of season-level structural influence with the change in points per possession, given the change in opponent strength, is $-0.087$. That is not the 986-player-season sample, and it is not a correlation between a residual of displacement and points. The claim these two estimates support is narrower: structural influence does not detect a change in points per possession.
+
+The prior paper's shaper class and residual influence do not appear as predictors here. Both are full-season quantities in Zheman (2026), so using them to forecast an absence inside that season would look ahead. Whether residual influence, computed only on pre-absence games, ranks displacement after usage is controlled was not estimated. Section~\ref{sec:checks} shows that $\Lpre$ still ranks displacement after usage is controlled ($+0.356$). That is structural influence, not the residual.
+
+\section{How a team could use the measure}
+\label{sec:use}
+
+Structural influence can be computed from games played at any point in a season. The main use is identifying structural dependencies: players whose absence is likely to reshape the offense substantially. The 0.10 threshold separates them from the rest, and it is not the only place the measure ranks. Inside the 140 spells below 0.10 the rank correlation with realized displacement is still $+0.29$, interval $[+0.14,\ +0.41]$. High-load absences had mean excess displacement $+0.212$, against $+0.067$ for those low-load spells, about three times. Mean realized displacement was $+0.285$ against $+0.145$. Most of the high-load excess, in the point estimate, is the mechanical deletion. Above the threshold, structural influence and usage are hard to separate, so the flag adds little beyond what the box score already shows for the most central players.
+
+For a flagged player, the leave-one-out names a short list of play-type relationships that may shift. That list was accurate for Brunson, Davis, and Booker, and inaccurate for Wembanyama. Across all 148 spells, the leave-one-out fingerprint is closer to what happened than the unchanged pre-absence fingerprint in 49 percent of spells. The mean improvement in distance is $+0.003$, interval $[-0.005,\ +0.011]$. That is no better than treating the pre-absence fingerprint as the forecast. The list should be treated as a set of hypotheses about which relationships are at risk, not a prediction of how the new offense will look. The rules tested in Section~\ref{sec:absorb} do not name the absorber before the absence begins. None of these calculations should be used to rank players in terms of points, wins, or replacement value.
+
+\section{Limitations}
+\label{sec:limits}
+
+The full-pool fingerprints use slightly different inputs than the published measure: initiation counts from lineup-verified possessions rather than the full edge file, and fewer randomization draws. The differences are small enough that they would not change the ranking, but the exact coefficient values should not be treated as replacements for the published scale of structural influence.
+
+Above the 0.10 threshold, the eight high-load spells are not enough to separate structural load from usage. Six of the eight belong to high-usage players, and the two coincide closely. The ranking itself is carried by the deletion, as described in Section~\ref{sec:checks}. Adding structural influence to conventional statistics improved predictions modestly, but the improvement is within sampling variation and should not be overstated.
+
+Teammate restoration can only be measured as an average across the 148 spells. It is not reliable at the level of a single absence, which is why no predictor of individual restoration was tested. The pre-absence comparison also has a drift problem: the spell always comes after the pre-absence window, so seasonal changes in how the offense runs appear as displacement. The low-load benchmark corrects for this but does not eliminate it.
+
+Absences in this data do not arrive randomly. They cluster with trades, late-season shutdowns, and other players being unavailable. Co-absence captures part of this but does not account for all of it. The cause of any absence, whether injury, illness, rest, or suspension, is not observed, which means offenses that are already weakened before a key player goes out cannot be separated from those that are not. The initiation graph also cannot see the subtler forms of influence: setting screens, communicating assignments, or making decisions that appear in another player's box score statistics. These limitations are inherited from the first paper's framework.
+
+The play-type labels are not fully pre-absence. Zheman (2026) calibrates pick-and-roll rates to a team-season target of roughly 18 to 20 percent, using player-level information that can include games from the absence. That calibration is an input to every fingerprint in this paper, and it is not in the timing audit as a clean pre-absence quantity. Appendix~\ref{app:audit} records it. If the season-level target or the player-level rates use absence-period possessions, some absence information can enter $\Lpre$ through the labels. The size of that leak was not measured.
+
+The 148 spells come from the same three seasons used to design the analysis. They are a time-ordered check, not a locked holdout. The natural holdout is 2025--26, with the specification frozen. It was not run.
+
+The clearest boundary of the analysis is this: it identifies structural dependencies and measures how much the offense reorganizes when they are gone. It does not explain why some offenses adapt better than others. The restoration average does not answer that question for the absences in which the deletion is large.
+
+\begin{table}[ht]
+\centering
+\caption{Hypothesis scorecard. Intervals are franchise cluster bootstraps. ``Not detected'' means the interval includes zero. It does not mean the association was shown to be zero.}
+\label{tab:scorecard}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}l}
+\toprule
+Claim & Estimate & Reading \\
+\midrule
+Absences move the fingerprint & 16.4\% above own 95th percentile, vs 5\% & Holds \\
+Full-pool ranking & size-partial $+0.309$ & Holds \\
+Pre-absence ranking, 148 spells & size-partial $+0.353$ & Holds; not a new season \\
+Association beyond the floor & partial $+0.10$ $[-0.07,\ +0.27]$ & Not detected \\
+Restoration, all spells & $+0.173$ $[+0.085,\ +0.262]$ & Holds as an average \\
+Restoration, $\Lpre \ge 0.02$ & $+0.14$ $[-0.04,\ +0.30]$; contrast vs low-load $+0.05$ $[-0.14,\ +0.27]$ & Similar, imprecise \\
+Absorber rules vs 14\% chance & profile 19\%; minutes 3\%; volume 5\% & Tested rules fail \\
+Points per possession, 148 spells & $-0.040$ $[-0.212,\ +0.166]$ & Not detected \\
+Leave-one-out as a pattern forecast & closer in 49\% of spells; mean gain $+0.003$ & No better than the fingerprint \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+Structural influence, computed from games before an absence, ranks how much the offense reorganizes when the player is actually unavailable. Across 148 time-ordered absences, the size-partial correlation is $+0.353$. That ranking is the deletion. The floor that removes the player's initiations and holds teammates fixed is the same operation as the measure, so the correlation with the floor is close to the definition. Nothing beyond the floor is detected. The partial correlation is $+0.10$, and the interval reaches about $+0.25$ while including zero. The larger part of the above-noise change is an unexplained remainder, not a measured teammate production.
+
+Teammates recover about a fifth of the deleted structure on average, under the recovery fraction in \eqref{eq:restore}, relative to a no-absence baseline. That estimate is drawn mainly from spells with $\Lpre < 0.02$. Where the load is higher the point estimate is similar and the interval is wide. The stratum contrast includes zero. No individual absence is reliable. The pre-absence rules that were tested do not identify who takes over the initiations. The reorganization does not produce a detectable change in scoring efficiency. Structural influence reads the dependency. It does not read the adaptation.
+
+\appendix
+
+\section{Further checks on the ranking}
+\label{app:checks}
+
+Of the 148 spells, 85 (57 percent) run to the end of the regular season. Dropping them raises the size-partial correlation to $+0.549$ across 63 spells. Requiring a pre-absence window of at least 30 games leaves 98 spells and a correlation of $+0.317$. Neither restriction changes the conclusion of Section~\ref{sec:checks}.
+
+\begin{table}[ht]
+\centering
+\caption{Season-ending spells and window length}
+\label{tab:appchecks}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.32\linewidth}rrccc}
+\toprule
+Check & Spells & Franchises & Correlation & 95\% interval & Perm.\ $p$ \\
+\midrule
+Excluding season-ending spells & 63 & 27 & $+0.549$ & $[+0.373,\ +0.680]$ & 0.0005 \\
+Pre-absence window of at least 30 games & 98 & 28 & $+0.317$ & $[+0.145,\ +0.468]$ & 0.0035 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\begin{minipage}{0.92\linewidth}\footnotesize
+Both rows are size-partial correlations of $\Lpre$ with $\Dreal$, controlling the numbers of spell and pre-absence games. Intervals are franchise cluster bootstraps with 2,000 draws; permutation $p$-values use 2,000 franchise-block shuffles.
+\end{minipage}
+\end{table}
+
+\section{Case details}
+\label{app:cases}
+
+Table~\ref{tab:casesall} reports all eleven forecasts. Across them, the rank correlation between $\Lpre$ and excess displacement is $+0.79$, and across the eight primary cases it is $+0.71$. With a stratified selection of eleven, these figures are descriptive and not a test. Four of the six high-load cases exceeded the 90th percentile of the low-load benchmark (Brunson, Davis, Wembanyama, and Poeltl). Davis's direction match was 0.88, the highest of the eleven. Booker's was 0.87, the next highest, at a modest excess of $+0.080$. Romeo Langford crossed his own noise line, but the realized change did not resemble his leave-one-out (specificity rank 3 of 13). Table~\ref{tab:casewindows} gives the windows. Table~\ref{tab:casedetail} gives the play types, the largest cell changes, and the absorption result for each case.
+
+\begin{table}[ht]
+\centering
+\caption{All eleven pre-absence forecasts}
+\label{tab:casesall}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrrrl}
 \toprule
@@ -266,7 +476,7 @@ T.\ Maxey & PHI 2024--25 & 0.108 (95) & 22 & 0.143 & $+0.077$ & 67 & 0.41 & 0.66
 \multicolumn{11}{l}{\textit{Primary cases, low load}} \\
 K.\ Williams & OKC 2022--23 & 0.061 (90) & 21 & 0.124 & $+0.024$ & 32 & 0.14 & 0.01 [0.66] & 13/16 & Accurate low \\
 A.\ Pokusevski & OKC 2022--23 & 0.028 (75) & 41 & 0.137 & $+0.041$ & 48 & 0.09 & 0.46 [0.59] & 3/13 & Accurate low \\
-I.\ Livers & DET 2023--24 & 0.014 (51) & 32 & 0.131 & $-0.018$ & 3 & 0.30 & 0.22 [0.66] & 8/13 & Accurate low \\
+I.\ Livers & DET 2023--24 & 0.014 (51) & 21 & 0.131 & $-0.018$ & 3 & 0.30 & 0.22 [0.66] & 8/13 & Accurate low \\
 R.\ Langford & SAS 2022--23 & 0.007 (26) & 16 & 0.230 & $+0.090$ & 72 & 0.20 & 0.37 [0.72] & 3/13 & Non-specific disruption \\
 N.\ Clowney & BKN 2024--25 & 0.004 (11) & 15 & 0.061 & $+0.001$ & 9 & 0.11 & 0.54 [0.48] & 2/15 & Accurate low \\
 \bottomrule
@@ -274,76 +484,9 @@ N.\ Clowney & BKN 2024--25 & 0.004 (11) & 15 & 0.061 & $+0.001$ & 9 & 0.11 & 0.5
 
 \vspace{0.4em}
 \begin{minipage}{0.95\linewidth}\footnotesize
-Supplementary cases were fixed before outcomes were computed. $\Lpre$ percentile is within the 148-spell pool. Low-load pct.\ is the percentile of the case's excess displacement among the 140 spells with $\Lpre < 0.10$. Excess is $\Dreal$ minus the player's own null median. Co-abs.\ is co-absence. Direction is the correlation between predicted and realized unit-length cell changes, with the 95th percentile of the sampling placebo in brackets. Specificity rank 1 means the realized change resembles this player's leave-one-out more than any teammate's.
+Supplementary cases were fixed before outcomes were computed. Column definitions match Table~\ref{tab:cases}. Livers's spell-games entry is 21 games with a lineup record, not the 32-game calendar spell.
 \end{minipage}
 \end{table}
-
-\paragraph{Magnitude.} The forecast separates high-load and low-load absences cleanly. Every high-load case moved the offense beyond the player's own noise, and four of the six exceeded the 90th percentile of the low-load benchmark (Brunson, Davis, Wembanyama, and Poeltl, the last of them confounded by heavy roster loss). Four of the five low-load cases produced changes indistinguishable from noise. Across the eleven cases, the rank correlation between $\Lpre$ and excess displacement is $+0.79$, and across the eight primary cases it is $+0.71$. These figures are descriptive. With a stratified selection of eleven cases they are not a test, and the evidence for the hypothesis remains the pool-level analysis, which attributes most of this separation to the deletion itself (Section~\ref{sec:checks}).
-
-\paragraph{Pattern.} In four of the six high-load cases, the direction match exceeded the placebo's 95th percentile, and in three of them (Brunson, Davis, and Booker) the realized change resembled the player's own leave-one-out more than any teammate's. In those cases, the forecast did more than predict that the offense would move. It named the specific play-type relationships that would change.
-
-\paragraph{Absorption.} The forecast of who would take over failed. The pre-absence teammate whose initiation mix most resembled the absent player's, restricted to players on the roster in the five games before the absence, was the largest realized gainer in the absent player's two main play types in only two of eleven cases, both of them low-disruption absences. In none of the six high-load cases did the profile match identify the main absorber. Across all 148 spells, with an average of 7.6 eligible teammates and a chance hit rate of 14 percent, the profile match identified the largest gainer in 19 percent of spells. Simpler pre-absence rules did worse: the teammate with the most pre-absence minutes was the largest gainer in 3 percent, the teammate with the most pre-absence initiations in 5 percent, and the highest-minute teammate at the absent player's listed position in 7 percent.
-
-\subsection{Five illustrative cases}
-
-\paragraph{Jalen Brunson, New York, 2024--25: the clearest success.} Over the 61 games before his absence, Brunson initiated 22 percent of the Knicks' plays, including 45 percent of their drives, 42 percent of their pull-ups, and 21 percent of their post-ups. His pre-absence structural influence of 0.213 placed him in the 99th percentile of the pool. The leave-one-out predicted that removing him would weaken the separation between spot-ups and pull-ups (a predicted change of $+0.43$ in a cell that stood at $-0.45$), loosen the separation between transition and drives, and sharpen the separation between spot-ups and cuts. He then missed 15 games between March 7 and April 5, 2025, with almost no simultaneous roster loss (co-absence 0.06). The offense moved by 0.312 against a noise median of 0.111, an excess at the 92nd percentile of low-load absences. The spot-up and pull-up cell moved by $+0.41$, almost exactly as forecast, and the pick-and-roll and drive cell moved in the predicted direction. The direction match was 0.75 against a placebo 95th percentile of 0.49, and the reorganization resembled Brunson's removal more than that of any of his eight teammates. The forecast missed one large change, a sharpened separation between post-ups and spot-ups, and it missed the absorber. Cameron Payne, the closest pre-absence profile match, initiated slightly less in Brunson's play types during the spell, while OG Anunoby took on 6.2 additional initiations per game.
-
-\paragraph{Anthony Davis, Los Angeles Lakers, 2022--23: a success on both magnitude and pattern.} Davis's pre-absence structural influence of 0.371 was the highest in the pool. In the 24 games before his December 2022 foot injury, he initiated 52 percent of the Lakers' post-ups and 40 percent of their cuts but only 6 percent of their spot-ups, so the team's fingerprint depended on him to keep post-ups and spot-ups in different hands. The leave-one-out predicted that this separation would weaken sharply ($+0.59$). During his 20-game absence the post-up and spot-up cell moved by $+0.46$, the drive and cut cell moved by $-0.49$ against a forecast of $-0.36$, and post-ups fell from 9.7 to 7.5 percent of initiations while drives rose from 19.2 to 23.2 percent. The direction match was 0.88 against a placebo 95th percentile of 0.37. The largest gain in Davis's play types went to Thomas Bryant, who had averaged only 2.6 initiations per game before the absence, rather than to LeBron James, the closest profile match.
-
-\paragraph{Devin Booker, Phoenix, 2022--23: the right pattern at a smaller magnitude.} Booker initiated half of Phoenix's transition plays and more than a third of its pull-ups before his 21-game absence. The leave-one-out predicted changes in two cells in particular, transition and spot-up ($+0.41$) and cut and pull-up ($+0.19$), and the realized changes were $+0.42$ and $+0.18$. Four of the five largest predicted changes appeared among the five largest realized changes, and the direction match of 0.87 was the highest of any case. The overall magnitude, however, was modest. The excess of $+0.080$ cleared Booker's own noise line but sat at the 68th percentile of low-load absences, smaller than a 97th-percentile load would suggest. The offense reorganized in the way the forecast predicted, but by less.
-
-\paragraph{Victor Wembanyama, San Antonio, 2024--25: the right magnitude but the wrong pattern.} Wembanyama's pre-absence profile was unusually broad. He initiated 49 percent of the Spurs' post-ups and roughly a quarter of their pull-ups, cuts, spot-ups, and pick-and-rolls. His 30-game season-ending absence, with almost no other roster loss, produced a large reorganization: an excess of $+0.153$, at the 91st percentile of low-load absences. The magnitude forecast was correct. The pattern forecast was not. The largest realized change was a new separation between post-ups and spot-ups, a cell that had been neutral and that the leave-one-out did not expect to move. The next largest changes involved spot-ups and pull-ups and pick-and-rolls and post-ups, which the forecast also did not anticipate. Drives rose from 16.0 to 22.1 percent of initiations, and De'Aaron Fox, who had arrived by trade during the pre-absence window, became a much larger part of the offense. The direction match of 0.29 fell inside the placebo range. This case shows the central limitation of a leave-one-out forecast most clearly. It predicts what leaves with a player, not how the remaining roster reorganizes around the gap.
-
-\paragraph{Jakob Poeltl, Toronto, 2023--24: a large reorganization that cannot be attributed.} The forecast for Poeltl was high (0.302), and the realized displacement of 0.445 was the largest of any case. But his season-ending absence coincided with the departure or absence of Pascal Siakam, OG Anunoby, Scottie Barnes, Dennis Schr\"oder, and several reserves. Together these players accounted for 52 percent of the pre-absence offense, and some of them left during the pre-absence window itself, so that window spans two different rosters. The predicted headline change, a weakening of the separation between spot-ups and cuts, did occur ($+0.57$ against $+0.66$ forecast), but other large changes did not appear in Poeltl's leave-one-out, and the overall direction match of 0.47 sat inside the placebo range. This case should not be counted as a success, even though both forecast and outcome were large.
-
-\paragraph{The low-load controls.} The four accurate low-load forecasts (Kenrich Williams, Aleksej Pokusevski, Isaiah Livers, and Noah Clowney) produced excess displacement between the 3rd and 48th percentiles of the low-load benchmark. Livers is a useful negative control. During his absence, 30 percent of the pre-absence offense was also missing and newcomers supplied 27 percent of the initiations, yet the fingerprint did not move beyond noise, so roster churn does not automatically produce structural displacement. The one low-load exception, Romeo Langford, crossed his own noise line, but the realized change did not resemble his leave-one-out (specificity rank 3 of 13), and it coincided with reduced availability for Tre Jones, Devin Vassell, and Josh Richardson. The forecast correctly declined to attribute that disruption to Langford.
-
-\paragraph{Who absorbs the load.} In the hub absences, the players who gained the most in the absent player's main play types were frequently reserves with little prior volume, including Thomas Bryant (2.6 initiations per game before the absence), Duane Washington Jr.\ (2.6), Sandro Mamukelashvili (1.6), and Jared Butler (0.5). One hypothesis is that absorption follows minutes allocation rather than similarity of initiation profile. The data are consistent with it but do not test it as a forecast: across the 148 spells, the teammate whose minutes per game rose most during the spell was also the largest gainer in 66 percent of spells (chance 14 percent), and in five of the eight high-load spells. That change in minutes is observed only after the absence begins, and part of the overlap is mechanical, since more minutes produce more initiations.
-
-\section{Within-game benching is a different object}
-\label{sec:bench}
-
-The original paper also compared lineups with a player on the floor and off it within the games he played, and that comparison is easy to mistake for the absence test. The two are different. A missed game removes a player from the building. A substitution removes him and, frequently, other players who share his minutes.
-
-When the number of on-court and off-court possessions is equalized before comparison, structural influence does track within-game displacement. Across 882 rotation player-seasons the rank correlation is $+0.345$, or $+0.388$ after controlling for the matched sample size and for usage, and an odd-game versus even-game split of the balanced displacement correlates at $+0.573$, so the ordering is stable. The level differs by role. Shapers, the low-usage players whose structural influence exceeds what their usage predicts in the original classification, have a mean leave-one-out of 0.260 and a mean realized within-game displacement of 0.194. Primary organizers are almost exactly matched (0.214 and 0.218), while role occupants and terminal scorers move slightly more in reality than their leave-one-out predicts.
-
-That within-game relationship is real but confounded. In the unbalanced on-off panel, the shift in the other four players' on-court shares when the player sits correlates with on-off displacement at $+0.312$. After controlling for that shift, for sample size, and for usage, the partial correlation between on-off displacement and structural influence is $+0.335$. Platoon substitution explains a substantial part of within-game displacement, although not all of it. For that reason this paper treats the missed-game test as the primary comparison and the benching result as a description of a different decision. A coach who shortens a player's minutes is often shortening a unit; a player who misses a game is simply gone.
-
-\section{Points per possession}
-\label{sec:ppp}
-
-The original paper found that structural load reorganizes who initiates which actions without changing how many points those actions produce. The full absence pool agrees. Define absorption as predicted displacement minus realized displacement, so that a player whose absence moved the offense less than forecast scores high. Across the 986 player-seasons, the rank correlation between absorption and the change in points per possession from present to absent games is $-0.077$ (two-sided $p = 0.016$). The association is far too small to matter as a scoring effect, and its sign does not support the idea that absorbing an absence protects efficiency. The within-game data show the same thing: across 1,385 rotation player-seasons, the rank correlation between within-game absorption and the on-off change in points per possession is $-0.039$ ($p = 0.144$). Structural influence is a statement about how an offense is organized, not about how well it scores. These are season-level associations with a noisy outcome, and they do not rule out an effect on efficiency that this design cannot detect. What a change in wiring costs, if anything, is not established here and remains an open question.
-
-\section{How a team could use the measure}
-\label{sec:use}
-
-The evidence supports a narrow but practical workflow. At any point in a season, structural influence can be computed for every rotation player from the games played to date, which takes seconds per team. Players at or above the 0.10 threshold should be treated as structural dependencies. In this pool the mean excess displacement of their absences was $+0.212$, against $+0.067$ for a typical low-load absence, and most of that difference is the direct effect of losing the player's initiations (Section~\ref{sec:checks}). A flag therefore says how much of the current wiring leaves with the player; it does not say how the rest of the roster will respond. In this sample six of the eight flagged players were also in the top usage tercile, so above the threshold the flag and usage largely coincide. Below the threshold, the measure still ranks absences, but individual estimates are noisy and Monte Carlo error is comparable to the values themselves.
-
-For flagged players, the largest cell changes in the leave-one-out provide a short list of play-type relationships likely to change, which a coaching staff can check against its own knowledge of the scheme. The list should not be used below the threshold: across all 148 spells, the leave-one-out fingerprint was no closer to the post-absence fingerprint than the unchanged pre-absence fingerprint was (Section~\ref{sec:checks}). That list was accurate for Brunson, Davis, and Booker and inaccurate for Wembanyama, so it is best treated as a set of hypotheses rather than a forecast of the new offense. Absorption should be monitored rather than predicted: after the absence begins, the team can track which players' initiation volume and mix change, but no pre-absence rule tested here, including profile similarity, minutes, initiation volume, and position, identifies the replacement. Any evaluation of how an offense responded should compare the change both with the player's own noise and with a typical low-load absence, and it should measure co-absence before attributing the change to a single player. None of these quantities should be converted into expected points, wins, or a replacement ranking.
-
-\section{Limitations}
-\label{sec:limits}
-
-The full-pool analysis uses fewer shuffles and replicates than the published measure, and its initiation counts come from lineup-verified possessions rather than the full edge table. These differences can move a cosine in the second decimal place. The ranking is large relative to that uncertainty, but the coefficients should be read as confirming the sign and the 0.10 threshold, not as a replacement for the published scale of structural influence. The pre-absence analysis uses the edge table and 200 shuffles per fingerprint, and values of $\Lpre$ below about 0.03 are not stable in the second decimal place.
-
-The pre-absence analysis has only eight spells above the high-load threshold, six of them by players in the top usage tercile, so the evidence above the threshold cannot separate structural load from usage. Among the six high-load cases examined in detail, two are clean successes on both magnitude and pattern. The pre-absence ranking is carried by the deletion of the player's initiations with every teammate held fixed, and the reorganization beyond that floor, about two-thirds of displacement above noise, is not detectably related to structural influence (Section~\ref{sec:checks}). Incremental value over conventional statistics is not established. Its noise line does not account for within-season drift, which is why the low-load benchmark is needed. Its evaluation sample is conditioned on absences of at least 15 games, a length a team would not know in advance, although the forecast itself does not depend on it.
-
-In both analyses, absences cluster with other absences, trades, and late-season shutdowns. Co-absence is measured and controlled, but not eliminated, and the cause of an absence, whether injury, rest, illness, suspension, or a coaching decision, is not observed. The initiation graph cannot see influence exercised through passing, screening, or communication that someone else is credited with finishing, a limitation inherited from the original paper. A total of 229 team-games are missing from the lineup file and 12 have sparse coverage. These are treated as unknown rather than as absences. The 2025--26 season is excluded because it has no lineup data.
-
-Finally, nothing in either analysis identifies why some offenses absorb an absence and others do not. The leave-one-out reads the dependency. It does not model the adaptation.
-
-\section{Conclusion}
-
-Structural influence, measured from the games a player plays, ranks how far an offense's play-type wiring moves when he is actually unavailable. On 986 player-seasons from all 30 franchises the size-partial rank correlation is $+0.309$, and when the measure is computed only from games before an absence begins it is $+0.353$ across 148 spells. The ranking survives controls for co-absence, usage, drift, season-ending absences, and window length. The ranking, however, comes from the deletion itself. Removing the player's initiations with every teammate held fixed accounts for about a third of displacement above noise, and four-fifths for high-load players, and it carries the correlation. The remaining two-thirds, the reorganization the rest of the roster adds, is not detectably related to structural influence and remains the open question.
-
-The individual cases define what this means in practice. For a high-load player, the measure is an advance estimate of how much of the current wiring depends on him, and in clean cases of which play-type relationships go with him. It does not anticipate reorganizations that originate with the replacements, it does not identify who takes over, and its incremental value over simple statistics is not established. What a change in wiring costs, if anything, is not established here.
-
-\appendix
-
-\section{Case details}
-\label{app:cases}
-
-Table~\ref{tab:casewindows} gives the pre-absence windows and absence spells. Table~\ref{tab:casedetail} gives, for each case, the play types that defined the player's pre-absence role, the largest predicted and realized changes in the unit-length fingerprint, and the absorption result. Cell changes are reported as the predicted change, then the realized change.
 
 \begin{table}[ht]
 \centering
@@ -360,7 +503,7 @@ J.\ Poeltl & TOR & Oct 25, 2023 to Mar 3, 2024 & Mar 5 to Apr 14, 2024 & Yes & 4
 J.\ Brunson & NYK & Oct 22, 2024 to Mar 6, 2025 & Mar 7 to Apr 5, 2025 & No & 61 & 15 & 1,199 & 22.0\% \\
 K.\ Williams & OKC & Oct 19, 2022 to Feb 28, 2023 & Mar 1 to Apr 9, 2023 & Yes & 53 & 21 & 296 & 5.8\% \\
 A.\ Pokusevski & OKC & Oct 19 to Dec 27, 2022 & Dec 29, 2022 to Mar 26, 2023 & No & 31 & 41 & 230 & 7.7\% \\
-I.\ Livers & DET & Nov 20, 2023 to Jan 12, 2024 & Jan 15 to Apr 12, 2024 & Yes & 20 & 32 & 104 & 5.6\% \\
+I.\ Livers & DET & Nov 20, 2023 to Jan 12, 2024 & Jan 15 to Apr 12, 2024 & Yes & 20 & 21 & 104 & 5.6\% \\
 R.\ Langford & SAS & Oct 19, 2022 to Jan 23, 2023 & Jan 25 to Mar 2, 2023 & No & 32 & 16 & 200 & 6.6\% \\
 N.\ Clowney & BKN & Oct 23, 2024 to Jan 27, 2025 & Jan 29 to Mar 6, 2025 & No & 37 & 15 & 288 & 9.0\% \\
 D.\ Booker & PHX & Oct 19 to Dec 25, 2022 & Dec 27, 2022 to Feb 4, 2023 & No & 28 & 21 & 638 & 24.2\% \\
@@ -432,25 +575,45 @@ Mechanical floor and drift placebo (pre-absence games only) & Yes & Evaluation \
 Teammate minutes change during the spell & No & Explanation \\
 Full-season structural influence from Zheman (2026) & No & Comparison only \\
 Structural role labels (full-season usage and residual) & No & Context only \\
+Pick-and-roll calibration in Zheman (2026): team-season target and player-level rates & Not fully & Label input to every fingerprint \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Reproduction}
-\label{app:code}
+\section*{Code availability}
 
-The pre-absence analysis is reproduced by four scripts in the \texttt{case\_study} folder accompanying this paper. The first, \texttt{stage1\_select.py}, builds the eligible pool and fixes the case selection without computing any outcome. The second, \texttt{stage2\_outcomes.py}, computes realized displacement for every spell and the case decompositions. The third, \texttt{stage3\_confounds.py}, computes co-absence, the low-load benchmark, and the co-absence-controlled statistics. The fourth, \texttt{case\_common.py}, holds the shared definitions. The checks in Section~\ref{sec:checks} are produced by \texttt{review\_checks.py}, \texttt{review\_checks2.py}, and \texttt{review\_split.py}. Selection files were hashed before the outcome stage. Seeds are fixed per case.
+Absence-pool, pre-absence, floor, restoration, and absorber code, together with this manuscript, is at \url{https://github.com/ramizheman/When-a-Hub-Sits}. Commit \texttt{beadf6763300c8fe5c50d533e0a47743fd0ab2b2} (2 November 2026) contains the case-study and opponent-scouting runs. The restoration code in \texttt{adaptation/} and this manuscript's later fixes are commit \texttt{COMMITPLACEHOLDER} on \texttt{master}. The structural-influence construction is the code released with Zheman (2026), \url{https://github.com/ramizheman/Basketball_Structural_Influence}.
+
+\section*{AI disclosure}
+
+Large language models (Claude, Anthropic; Grok, xAI) were used to help write the analysis code and draft this paper's text. The author directed the research question, supplied and validated the data, and reviewed and edited all results and text. The absence rule, the inclusion criteria, and the case-selection rule were fixed before the corresponding outcomes were computed. The pre-absence design was specified after the full-pool results had been seen, and the checks in Section~\ref{sec:checks} and the restoration analysis in Section~\ref{sec:restore} were added after the main pre-absence results were known. The partial correlation, the restoration split by load, and the low-load rank correlation were computed afterward from the saved outcomes.
 
 \begin{thebibliography}{9}
+
+\bibitem{chen2018}
+Chen, J.~S., and Garg, P. (2018).
+Dancing with the stars: Benefits of a star employee's temporary absence for organizational performance.
+\textit{Strategic Management Journal}, 39(5), 1239--1267.
+\url{https://doi.org/10.1002/smj.2758}
+
+\bibitem{kocsoy2024}
+Kocsoy, A. (2024).
+Captains vs.\ All-Stars: Who makes better leaders?
+\textit{PLOS ONE}, 19(11), e0309374.
+\url{https://doi.org/10.1371/journal.pone.0309374}
+
+\bibitem{wegelin2022}
+Wegelin, P., Orlowski, J., and Dietl, H.~M. (2022).
+The importance of high performing team members in complex team work: Results from quasi-experiments in professional team sports.
+\textit{Economic Inquiry}, 60(3), 1296--1310.
+\url{https://doi.org/10.1111/ecin.13076}
 
 \bibitem{zheman2026}
 Zheman, R. (2026).
 Structural influence: Measuring the hidden wiring of an NBA offense.
-Independent research paper, August 2026.
+Independent research paper, August 2026. Public PDF (no SSRN or Zenodo DOI yet):
+\url{https://github.com/ramizheman/Basketball_Structural_Influence/blob/5ceec5349acd4101ec079bb36b522352fe2ced8d/Structural_Influence.pdf}
 
 \end{thebibliography}
-
-\vspace{1.5em}
-\noindent\textit{Disclosure.} Drafting and analysis assistance from a large language model. The absence rule, the inclusion criteria, and the case-selection rule were fixed before the corresponding outcomes were computed. The pre-absence design was specified after the full-pool results had been seen, and the checks in Section~\ref{sec:checks} were added after the main pre-absence results were known.
 
 \end{document}
