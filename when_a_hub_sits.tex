@@ -418,9 +418,13 @@ Leave-one-out as a pattern forecast & closer in 49\% of spells; mean gain $+0.00
 
 \section{Conclusion}
 
-Structural influence, computed from games before an absence, ranks how much the offense reorganizes when the player is actually unavailable. Across 148 time-ordered absences, the size-partial correlation is $+0.353$. That ranking is the deletion. The floor that removes the player's initiations and holds teammates fixed is the same operation as the measure, so the correlation with the floor is close to the definition. Nothing beyond the floor is detected. The partial correlation is $+0.10$, and the interval reaches about $+0.25$ while including zero. The larger part of the above-noise change is an unexplained remainder, not a measured teammate production.
+Structural influence, computed only from games before an absence, ranks how much an offense reorganizes when the player is actually out. Across 148 absences, the adjusted rank correlation is $+0.35$.
 
-Teammates recover about a fifth of the deleted structure on average, under the recovery fraction in \eqref{eq:restore}, relative to a no-absence baseline. That estimate is drawn mainly from spells with $\Lpre < 0.02$. Where the load is higher the point estimate is similar and the interval is wide. The stratum contrast includes zero. No individual absence is reliable. The pre-absence rules that were tested do not identify who takes over the initiations. The reorganization does not produce a detectable change in scoring efficiency. Structural influence reads the dependency. It does not read the adaptation.
+Most of that ranking reflects a mechanical effect. When a player sits, the plays he initiated disappear, and structural influence is built to measure how much the offense's structure depends on those plays. A simulation that deletes the player's initiations from games he played, with every teammate left unchanged, therefore tracks the measure closely by design. Once that simulation is accounted for, no further relationship between the measure and the size of the change is detected (partial correlation $+0.10$, interval $-0.07$ to $+0.27$). The interval includes zero but also reaches about $+0.25$, so a modest relationship cannot be ruled out. The change that remains cannot be attributed to teammates. It also includes seasonal drift, other players being out, and coaching changes.
+
+Teammates recover about a fifth of the lost structure on average, compared with a baseline where no one was absent. That average comes mainly from absences where the player had little structural influence. In absences where the player had more influence, the estimate is similar but too imprecise to distinguish from no recovery. The amount cannot be measured reliably for any single absence. None of the pre-absence rules tested identified who takes over the missing plays, and the structural changes did not produce a detectable change in scoring efficiency.
+
+In short, structural influence identifies which players an offense depends on. It does not predict how the offense adapts when they are gone.
 
 \appendix
 
